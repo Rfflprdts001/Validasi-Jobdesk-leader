@@ -40,7 +40,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ===== SIDEBAR BUKA-TUTUP ===== */
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
@@ -67,742 +66,320 @@ body.side-closed .sidebar {
   padding: 4px 6px 14px;
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
+.brand { display: flex; align-items: center; gap: 11px; }
 .brand-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
+  width: 44px; height: 44px; border-radius: 14px;
   background: linear-gradient(135deg, #f26a12, #d6243f);
-  display: grid;
-  place-items: center;
-  font-size: 1.35rem;
-  box-shadow: 0 6px 16px rgba(242, 106, 18, 0.38);
-  flex-shrink: 0;
+  display: grid; place-items: center; font-size: 1.35rem;
+  box-shadow: 0 6px 16px rgba(242, 106, 18, 0.38); flex-shrink: 0;
 }
 .brand-txt b {
-  display: block;
-  font-family: var(--head);
-  font-size: 1.22rem;
-  line-height: 1.05;
-  letter-spacing: 0.3px;
-  color: #fff;
+  display: block; font-family: var(--head); font-size: 1.22rem;
+  line-height: 1.05; letter-spacing: 0.3px; color: #fff;
 }
-.brand-txt small {
-  color: #9ca5be;
-  font-size: 0.74rem;
-  font-weight: 600;
-}
+.brand-txt small { color: #9ca5be; font-size: 0.74rem; font-weight: 600; }
 .side-close-btn {
-  background: rgba(255,255,255,0.08);
-  color: #dce1f0;
-  border: 1px solid rgba(255,255,255,0.1);
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  font-size: 1rem;
-  transition: all 0.18s;
+  background: rgba(255,255,255,0.08); color: #dce1f0;
+  border: 1px solid rgba(255,255,255,0.1); width: 36px; height: 36px;
+  border-radius: 10px; cursor: pointer; display: grid; place-items: center;
+  font-size: 1rem; transition: all 0.18s;
 }
 .side-close-btn:hover {
-  background: rgba(242,106,18,0.25);
-  color: #fff;
-  transform: scale(1.05);
+  background: rgba(242,106,18,0.25); color: #fff; transform: scale(1.05);
 }
 
-/* Tracker kandidat di sidebar */
 .candidate-tracker {
-  margin: 14px 4px 10px;
-  padding: 12px 13px;
-  border-radius: 16px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.08);
+  margin: 14px 4px 10px; padding: 12px 13px; border-radius: 16px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
 }
 .ct-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.76rem;
-  color: #b8c0d8;
-  margin-bottom: 7px;
-  font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.76rem; color: #b8c0d8; margin-bottom: 7px; font-weight: 700;
 }
-.ct-row span:last-child {
-  color: #ffc928;
-}
+.ct-row span:last-child { color: #ffc928; }
 .ct-bar {
-  height: 7px;
-  background: rgba(255,255,255,0.12);
-  border-radius: 99px;
-  overflow: hidden;
+  height: 7px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden;
 }
 .ct-bar i {
-  display: block;
-  height: 100%;
-  width: 0%;
+  display: block; height: 100%; width: 0%;
   background: linear-gradient(90deg, #f26a12, #ffc928, #22c55e);
-  border-radius: 99px;
-  transition: width 0.35s ease;
+  border-radius: 99px; transition: width 0.35s ease;
 }
 .ct-name {
-  margin-top: 8px;
-  font-size: 0.78rem;
-  color: #e5e9f5;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-top: 8px; font-size: 0.78rem; color: #e5e9f5;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
 .nav-section-label {
-  font-size: 0.67rem;
-  text-transform: uppercase;
-  letter-spacing: 1.3px;
-  color: #7f88a4;
-  font-weight: 800;
-  margin: 10px 8px 6px;
+  font-size: 0.67rem; text-transform: uppercase; letter-spacing: 1.3px;
+  color: #7f88a4; font-weight: 800; margin: 10px 8px 6px;
 }
 
 .side-nav {
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-right: 3px;
+  flex: 1; overflow-y: auto; display: flex; flex-direction: column;
+  gap: 5px; padding-right: 3px;
 }
 .side-nav::-webkit-scrollbar { width: 5px; }
 .side-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 99px; }
 
 .nav-item {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 10px 11px;
-  border-radius: 14px;
-  color: #d3d9ec;
-  text-decoration: none;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: all 0.18s ease;
-  position: relative;
+  display: flex; align-items: center; gap: 11px; padding: 10px 11px;
+  border-radius: 14px; color: #d3d9ec; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: all 0.18s ease;
 }
 .nav-item:hover {
-  background: rgba(255,255,255,0.07);
-  transform: translateX(3px);
-  color: #fff;
+  background: rgba(255,255,255,0.07); transform: translateX(3px); color: #fff;
 }
 .nav-item.active {
   background: linear-gradient(135deg, var(--item-c, var(--accent)), var(--item-c2, var(--accent-2)));
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.28);
   border-color: rgba(255,255,255,0.18);
 }
 .nav-ico {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: rgba(255,255,255,0.09);
-  display: grid;
-  place-items: center;
-  font-size: 1.12rem;
-  flex-shrink: 0;
+  width: 36px; height: 36px; border-radius: 11px;
+  background: rgba(255,255,255,0.09); display: grid; place-items: center;
+  font-size: 1.12rem; flex-shrink: 0;
 }
-.nav-item.active .nav-ico {
-  background: rgba(255,255,255,0.22);
-}
-.nav-info {
-  flex: 1;
-  min-width: 0;
-}
-.nav-title {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1.22;
-}
-.nav-sub {
-  display: block;
-  font-size: 0.71rem;
-  opacity: 0.78;
-  margin-top: 1px;
-}
+.nav-item.active .nav-ico { background: rgba(255,255,255,0.22); }
+.nav-info { flex: 1; min-width: 0; }
+.nav-title { display: block; font-size: 0.85rem; font-weight: 700; line-height: 1.22; }
+.nav-sub { display: block; font-size: 0.71rem; opacity: 0.78; margin-top: 1px; }
 .nav-badge {
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 99px;
-  background: rgba(255,255,255,0.1);
-  color: #d9dff0;
-  flex-shrink: 0;
+  font-size: 0.7rem; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+  background: rgba(255,255,255,0.1); color: #d9dff0; flex-shrink: 0;
 }
-.nav-badge.done {
-  background: #22c55e;
-  color: #062812;
-}
-.nav-item.active .nav-badge:not(.done) {
-  background: rgba(0,0,0,0.24);
-  color: #fff;
-}
+.nav-badge.done { background: #22c55e; color: #062812; }
+.nav-item.active .nav-badge:not(.done) { background: rgba(0,0,0,0.24); color: #fff; }
 
 .side-footer {
-  margin-top: 10px;
-  padding: 11px 12px;
-  border-radius: 14px;
-  background: rgba(255,255,255,0.05);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.76rem;
-  color: #aeb6cf;
+  margin-top: 10px; padding: 11px 12px; border-radius: 14px;
+  background: rgba(255,255,255,0.05); display: flex; align-items: center;
+  justify-content: space-between; font-size: 0.76rem; color: #aeb6cf;
 }
-.side-footer b {
-  color: #ffc928;
-  font-family: var(--head);
-  font-size: 1.15rem;
-}
+.side-footer b { color: #ffc928; font-family: var(--head); font-size: 1.15rem; }
 
 .scrim {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 18, 28, 0.5);
-  backdrop-filter: blur(3px);
-  z-index: 45;
-  opacity: 0;
-  visibility: hidden;
+  position: fixed; inset: 0; background: rgba(15, 18, 28, 0.5);
+  backdrop-filter: blur(3px); z-index: 45; opacity: 0; visibility: hidden;
   transition: all 0.25s;
 }
-.scrim.show {
-  opacity: 1;
-  visibility: visible;
-}
+.scrim.show { opacity: 1; visibility: visible; }
 
-/* ===== MAIN AREA & TOPBAR ===== */
 .app-main {
-  margin-left: var(--side-w);
-  min-height: 100vh;
-  padding: 16px 24px 110px;
+  margin-left: var(--side-w); min-height: 100vh; padding: 16px 24px 110px;
   transition: margin-left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
-body.side-closed .app-main {
-  margin-left: 0;
-}
-.container {
-  max-width: 920px;
-  margin: 0 auto;
-}
+body.side-closed .app-main { margin-left: 0; }
+.container { max-width: 920px; margin: 0 auto; }
 
 .topbar {
-  position: sticky;
-  top: 12px;
-  z-index: 35;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 10px 14px;
-  margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(140, 90, 40, 0.08);
+  position: sticky; top: 12px; z-index: 35; display: flex;
+  align-items: center; justify-content: space-between; gap: 12px;
+  background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px);
+  border: 1px solid var(--line); border-radius: 18px; padding: 10px 14px;
+  margin-bottom: 18px; box-shadow: 0 8px 24px rgba(140, 90, 40, 0.08);
 }
-.topbar-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
+.topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--dark);
-  color: #fff;
-  border: none;
-  padding: 9px 14px;
-  border-radius: 12px;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 0.84rem;
-  cursor: pointer;
-  transition: all 0.18s;
-  box-shadow: 0 4px 12px rgba(31,36,53,0.2);
+  display: inline-flex; align-items: center; gap: 8px; background: var(--dark);
+  color: #fff; border: none; padding: 9px 14px; border-radius: 12px;
+  font-family: inherit; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+  transition: all 0.18s; box-shadow: 0 4px 12px rgba(31,36,53,0.2);
 }
-.toggle-btn:hover {
-  background: var(--accent);
-  transform: translateY(-1px);
-}
-.crumb {
-  min-width: 0;
-}
+.toggle-btn:hover { background: var(--accent); transform: translateY(-1px); }
+.crumb { min-width: 0; }
 .crumb small {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: var(--accent);
+  display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--accent);
 }
 .crumb strong {
-  display: block;
-  font-size: 0.95rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: block; font-size: 0.95rem; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
 }
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
 .chip-btn {
-  border: 1.5px solid var(--line);
-  background: #fffaf4;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 8px 12px;
-  border-radius: 11px;
-  cursor: pointer;
-  transition: all 0.16s;
+  border: 1.5px solid var(--line); background: #fffaf4; color: var(--ink);
+  font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 8px 12px;
+  border-radius: 11px; cursor: pointer; transition: all 0.16s;
 }
-.chip-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: #fff;
-}
+.chip-btn:hover { border-color: var(--accent); color: var(--accent); background: #fff; }
 
-/* ===== HERO BANNER DINAMIS ===== */
 .hero {
-  position: relative;
-  overflow: hidden;
-  border-radius: 26px;
-  padding: 26px 26px 24px;
-  color: #fff;
+  position: relative; overflow: hidden; border-radius: 26px;
+  padding: 26px 26px 24px; color: #fff;
   background: radial-gradient(circle at 92% 18%, rgba(255,255,255,0.18), transparent 42%),
               linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
   box-shadow: 0 16px 36px rgba(180, 60, 20, 0.22);
-  margin-bottom: 18px;
-  transition: background 0.35s ease;
+  margin-bottom: 18px; transition: background 0.35s ease;
 }
 .hero::after {
-  content: attr(data-emoji);
-  position: absolute;
-  right: 18px;
-  bottom: -14px;
-  font-size: 6.4rem;
-  opacity: 0.18;
-  pointer-events: none;
-  transform: rotate(-10deg);
+  content: attr(data-emoji); position: absolute; right: 18px; bottom: -14px;
+  font-size: 6.4rem; opacity: 0.18; pointer-events: none; transform: rotate(-10deg);
 }
 .hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 99px;
-  background: rgba(0,0,0,0.22);
-  font-size: 0.76rem;
-  font-weight: 700;
-  margin-bottom: 10px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 99px; background: rgba(0,0,0,0.22); font-size: 0.76rem;
+  font-weight: 700; margin-bottom: 10px;
 }
 .hero h1 {
-  margin: 0 0 6px;
-  font-family: var(--head);
-  font-size: clamp(1.5rem, 3.6vw, 2.15rem);
-  line-height: 1.15;
+  margin: 0 0 6px; font-family: var(--head);
+  font-size: clamp(1.5rem, 3.6vw, 2.15rem); line-height: 1.15;
 }
-.hero p {
-  margin: 0;
-  max-width: 650px;
-  font-size: 0.92rem;
-  color: rgba(255,255,255,0.92);
-}
-.hero-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
+.hero p { margin: 0; max-width: 650px; font-size: 0.92rem; color: rgba(255,255,255,0.92); }
+.hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .hero-pill {
-  background: rgba(255,255,255,0.18);
-  backdrop-filter: blur(4px);
-  padding: 5px 12px;
-  border-radius: 10px;
-  font-size: 0.78rem;
-  font-weight: 700;
+  background: rgba(255,255,255,0.18); backdrop-filter: blur(4px);
+  padding: 5px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 700;
 }
 
-/* ===== PANDUAN 5 LEVEL PANGKAT LEADER ===== */
 .level-box {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 16px 20px;
-  margin-bottom: 18px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  padding: 16px 20px; margin-bottom: 18px;
   box-shadow: 0 8px 24px rgba(140, 90, 40, 0.07);
 }
 .level-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  user-select: none;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; user-select: none;
 }
 .level-head-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--head);
-  font-size: 1.12rem;
-  font-weight: 800;
-  color: var(--ink);
+  display: flex; align-items: center; gap: 10px; font-family: var(--head);
+  font-size: 1.12rem; font-weight: 800; color: var(--ink);
 }
-.level-toggle-txt {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--accent);
-}
+.level-toggle-txt { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
 .level-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(162px, 1fr));
-  gap: 10px;
-  margin-top: 14px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(162px, 1fr));
+  gap: 10px; margin-top: 14px;
 }
-.level-box.collapsed .level-grid {
-  display: none;
-}
+.level-box.collapsed .level-grid { display: none; }
 .lvl-card {
-  border: 1.5px solid var(--line);
-  border-top: 4px solid var(--lc);
-  border-radius: 16px;
-  padding: 12px;
-  background: #fffcf8;
+  border: 1.5px solid var(--line); border-top: 4px solid var(--lc);
+  border-radius: 16px; padding: 12px; background: #fffcf8;
   transition: transform 0.18s, box-shadow 0.18s;
 }
-.lvl-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgba(0,0,0,0.07);
-}
+.lvl-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.07); }
 .lvl-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;
 }
 .lvl-num {
-  font-family: var(--head);
-  font-weight: 800;
-  font-size: 0.82rem;
-  padding: 2px 9px;
-  border-radius: 99px;
-  color: #fff;
-  background: var(--lc);
+  font-family: var(--head); font-weight: 800; font-size: 0.82rem;
+  padding: 2px 9px; border-radius: 99px; color: #fff; background: var(--lc);
 }
 .lvl-ico { font-size: 1.25rem; }
-.lvl-card b {
-  display: block;
-  font-size: 0.86rem;
-  margin-bottom: 4px;
-  color: var(--ink);
-}
-.lvl-card span {
-  display: block;
-  font-size: 0.76rem;
-  color: var(--muted);
-  line-height: 1.42;
-}
+.lvl-card b { display: block; font-size: 0.86rem; margin-bottom: 4px; color: var(--ink); }
+.lvl-card span { display: block; font-size: 0.76rem; color: var(--muted); line-height: 1.42; }
 
-/* ===== CARD FORM & PERTANYAAN ===== */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 22px;
-  margin-bottom: 18px;
-  box-shadow: 0 10px 26px rgba(140, 90, 40, 0.08);
-  position: relative;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  padding: 22px; margin-bottom: 18px;
+  box-shadow: 0 10px 26px rgba(140, 90, 40, 0.08); position: relative;
 }
 .card-title {
-  margin: 0 0 4px;
-  font-family: var(--head);
-  font-size: 1.3rem;
-  color: var(--ink);
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  margin: 0 0 4px; font-family: var(--head); font-size: 1.3rem;
+  color: var(--ink); display: flex; align-items: center; gap: 8px;
 }
-.card-sub {
-  margin: 0 0 18px;
-  font-size: 0.84rem;
-  color: var(--muted);
-}
+.card-sub { margin: 0 0 18px; font-size: 0.84rem; color: var(--muted); }
 
 .form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px 16px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 16px;
 }
-.field label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
+.field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
 .req { color: var(--red); }
-input[type="text"],
-input[type="email"],
-input[type="date"],
-select,
-textarea {
-  width: 100%;
-  padding: 11px 14px;
-  border: 1.5px solid var(--line);
-  border-radius: 13px;
-  font: inherit;
-  font-size: 0.9rem;
-  background: #fffaf4;
-  color: var(--ink);
-  transition: all 0.16s;
+input[type="text"], input[type="email"], input[type="date"], select, textarea {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--line);
+  border-radius: 13px; font: inherit; font-size: 0.9rem; background: #fffaf4;
+  color: var(--ink); transition: all 0.16s;
 }
 input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  background: #fff;
+  outline: none; border-color: var(--accent); background: #fff;
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
-.val-pills {
-  display: flex;
-  gap: 10px;
-}
-.val-pill {
-  flex: 1;
-  position: relative;
-  cursor: pointer;
-}
-.val-pill input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  cursor: pointer;
-}
+.val-pills { display: flex; gap: 10px; }
+.val-pill { flex: 1; position: relative; cursor: pointer; }
+.val-pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
 .val-pill span {
-  display: block;
-  text-align: center;
-  padding: 10px 12px;
-  border-radius: 13px;
-  border: 1.5px solid var(--line);
-  background: #fffaf4;
-  font-weight: 800;
-  font-size: 0.88rem;
-  transition: all 0.16s;
+  display: block; text-align: center; padding: 10px 12px; border-radius: 13px;
+  border: 1.5px solid var(--line); background: #fffaf4; font-weight: 800;
+  font-size: 0.88rem; transition: all 0.16s;
 }
 .val-pill input:checked + span {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--accent); border-color: var(--accent); color: #fff;
   box-shadow: 0 6px 14px var(--accent-soft);
 }
 
-/* Banner khusus Non-JATIM (SOP Sambal, Gangnam & Timun) */
 .region-toggle-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 16px;
-  border-radius: 16px;
-  background: #fff4e6;
-  border: 1.5px dashed #f59e0b;
-  margin-bottom: 14px;
-  font-size: 0.85rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 12px 16px; border-radius: 16px; background: #fff4e6;
+  border: 1.5px dashed #f59e0b; margin-bottom: 14px; font-size: 0.85rem;
 }
 .switch-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer;
 }
-.switch-wrap input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--accent);
-  cursor: pointer;
-}
+.switch-wrap input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
 
-/* Item Pertanyaan */
 .q-card {
-  padding: 18px;
-  border: 1.5px solid var(--line);
-  border-radius: 18px;
-  margin-bottom: 12px;
-  background: #fffdfa;
-  transition: all 0.2s ease;
+  padding: 18px; border: 1.5px solid var(--line); border-radius: 18px;
+  margin-bottom: 12px; background: #fffdfa; transition: all 0.2s ease;
 }
-.q-card:hover {
-  border-color: rgba(242, 106, 18, 0.4);
-}
+.q-card:hover { border-color: rgba(242, 106, 18, 0.4); }
 .q-card.answered {
   border-color: rgba(22, 163, 74, 0.38);
   background: linear-gradient(90deg, rgba(22,163,74,0.03), #ffffff);
 }
-.q-card.disabled-q {
-  opacity: 0.5;
-  background: #f5f2ee;
-}
-.q-top {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 14px;
-}
+.q-card.disabled-q { opacity: 0.5; background: #f5f2ee; }
+.q-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
 .q-num {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: var(--accent);
-  color: #fff;
-  font-family: var(--head);
-  font-weight: 800;
-  font-size: 0.95rem;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  transition: background 0.2s;
+  width: 32px; height: 32px; border-radius: 10px; background: var(--accent);
+  color: #fff; font-family: var(--head); font-weight: 800; font-size: 0.95rem;
+  display: grid; place-items: center; flex-shrink: 0; transition: background 0.2s;
 }
-.q-card.answered .q-num {
-  background: var(--green);
-}
-.q-title {
-  flex: 1;
-  font-weight: 600;
-  font-size: 0.94rem;
-  color: var(--ink);
-}
+.q-card.answered .q-num { background: var(--green); }
+.q-title { flex: 1; font-weight: 600; font-size: 0.94rem; color: var(--ink); }
 .q-meta-tag {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 99px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  margin-left: 6px;
-  vertical-align: middle;
+  display: inline-block; font-size: 0.7rem; font-weight: 800; padding: 2px 8px;
+  border-radius: 99px; background: var(--accent-soft); color: var(--accent);
+  margin-left: 6px; vertical-align: middle;
 }
 
 .scale-group {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  padding-left: 44px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding-left: 44px;
 }
-.sc-btn {
-  position: relative;
-  cursor: pointer;
-}
-.sc-btn input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  cursor: pointer;
-}
+.sc-btn { position: relative; cursor: pointer; }
+.sc-btn input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
 .sc-face {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 9px 4px;
-  border-radius: 14px;
-  border: 1.5px solid var(--line);
-  background: #fffaf4;
-  transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 9px 4px; border-radius: 14px; border: 1.5px solid var(--line);
+  background: #fffaf4; transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.sc-face b {
-  font-family: var(--head);
-  font-size: 1.15rem;
-  line-height: 1.1;
-  color: var(--ink);
-}
-.sc-face small {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--muted);
-  margin-top: 2px;
-}
-.sc-btn:hover .sc-face {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
+.sc-face b { font-family: var(--head); font-size: 1.15rem; line-height: 1.1; color: var(--ink); }
+.sc-face small { font-size: 0.68rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.sc-btn:hover .sc-face { border-color: var(--accent); transform: translateY(-2px); }
 .sc-btn input:checked + .sc-face {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  transform: scale(1.04);
-  box-shadow: 0 6px 16px var(--accent-soft);
+  background: var(--accent); border-color: var(--accent); color: #fff;
+  transform: scale(1.04); box-shadow: 0 6px 16px var(--accent-soft);
 }
 .sc-btn input:checked + .sc-face b,
-.sc-btn input:checked + .sc-face small {
-  color: #fff;
-}
+.sc-btn input:checked + .sc-face small { color: #fff; }
 
-/* Tombol Aksi */
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 14px;
-}
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .btn {
-  border: none;
-  border-radius: 14px;
-  padding: 12px 20px;
-  font: inherit;
-  font-weight: 800;
-  font-size: 0.9rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.18s ease;
+  border: none; border-radius: 14px; padding: 12px 20px; font: inherit;
+  font-weight: 800; font-size: 0.9rem; cursor: pointer; display: inline-flex;
+  align-items: center; gap: 8px; transition: all 0.18s ease;
 }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: scale(0.97); }
 .btn-primary {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff;
-  box-shadow: 0 8px 20px var(--accent-soft);
+  color: #fff; box-shadow: 0 8px 20px var(--accent-soft);
 }
-.btn-green {
-  background: #eafaf0;
-  color: #15803d;
-  border: 1.5px solid #86efac;
-}
-.btn-soft {
-  background: #f3eae0;
-  color: var(--ink);
-}
+.btn-green { background: #eafaf0; color: #15803d; border: 1.5px solid #86efac; }
+.btn-soft { background: #f3eae0; color: var(--ink); }
 
-/* Kartu Rapor Hasil Validasi */
 .result-panel {
-  display: none;
-  background: var(--surface);
-  border: 2px solid var(--accent);
-  border-radius: 24px;
-  padding: 24px;
-  margin-top: 20px;
-  box-shadow: 0 16px 36px rgba(140, 90, 40, 0.14);
-  animation: fadeUp 0.35s ease;
+  display: none; background: var(--surface); border: 2px solid var(--accent);
+  border-radius: 24px; padding: 24px; margin-top: 20px;
+  box-shadow: 0 16px 36px rgba(140, 90, 40, 0.14); animation: fadeUp 0.35s ease;
 }
 .result-panel.show { display: block; }
 @keyframes fadeUp {
@@ -810,173 +387,86 @@ input:focus, select:focus, textarea:focus {
   to { opacity: 1; transform: none; }
 }
 .rank-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 18px 20px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #1f2435, #2f364f);
-  color: #fff;
-  margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px; padding: 18px 20px; border-radius: 18px;
+  background: linear-gradient(135deg, #1f2435, #2f364f); color: #fff; margin-bottom: 16px;
 }
-.rank-badge-big {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
+.rank-badge-big { display: flex; align-items: center; gap: 14px; }
 .rank-badge-big .ico {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: rgba(255,255,255,0.12);
-  display: grid;
-  place-items: center;
-  font-size: 2rem;
+  width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,0.12);
+  display: grid; place-items: center; font-size: 2rem;
 }
 .rank-badge-big small {
-  display: block;
-  color: #ffc928;
-  font-weight: 800;
-  font-size: 0.76rem;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
+  display: block; color: #ffc928; font-weight: 800; font-size: 0.76rem;
+  letter-spacing: 0.8px; text-transform: uppercase;
 }
-.rank-badge-big strong {
-  font-family: var(--head);
-  font-size: 1.45rem;
-  line-height: 1.15;
-}
-.pass-pill {
-  padding: 7px 14px;
-  border-radius: 99px;
-  font-weight: 800;
-  font-size: 0.82rem;
-}
+.rank-badge-big strong { font-family: var(--head); font-size: 1.45rem; line-height: 1.15; }
+.pass-pill { padding: 7px 14px; border-radius: 99px; font-weight: 800; font-size: 0.82rem; }
 .pass-pill.ok { background: #22c55e; color: #052e16; }
 .pass-pill.re { background: #f97316; color: #fff; }
 
 .res-metrics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-  margin-bottom: 14px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px; margin-bottom: 14px;
 }
 .metric-card {
-  background: #fffaf3;
-  border: 1.5px solid var(--line);
-  border-radius: 16px;
-  padding: 14px;
-  text-align: center;
+  background: #fffaf3; border: 1.5px solid var(--line); border-radius: 16px;
+  padding: 14px; text-align: center;
 }
-.metric-card span {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--muted);
-  font-weight: 700;
-}
-.metric-card b {
-  font-family: var(--head);
-  font-size: 1.85rem;
-  color: var(--ink);
-}
+.metric-card span { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+.metric-card b { font-family: var(--head); font-size: 1.85rem; color: var(--ink); }
 pre.summary-box {
-  background: #fffaf4;
-  border: 1px solid var(--line);
-  padding: 14px;
-  border-radius: 14px;
-  font-size: 0.82rem;
-  white-space: pre-wrap;
-  overflow-x: auto;
+  background: #fffaf4; border: 1px solid var(--line); padding: 14px;
+  border-radius: 14px; font-size: 0.82rem; white-space: pre-wrap; overflow-x: auto;
 }
 
-/* ===== FLOATING PROGRESS BAR ===== */
 .float-bar {
-  position: fixed;
-  left: var(--side-w);
-  right: 0;
-  bottom: 0;
-  z-index: 40;
-  background: rgba(25, 29, 43, 0.94);
-  backdrop-filter: blur(8px);
-  color: #eef1f8;
-  padding: 10px 22px;
+  position: fixed; left: var(--side-w); right: 0; bottom: 0; z-index: 40;
+  background: rgba(25, 29, 43, 0.94); backdrop-filter: blur(8px);
+  color: #eef1f8; padding: 10px 22px;
   transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 body.side-closed .float-bar { left: 0; }
 .float-bar.hide { display: none; }
 .float-in {
-  max-width: 920px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 0.82rem;
-  font-weight: 700;
+  max-width: 920px; margin: 0 auto; display: flex; align-items: center;
+  gap: 14px; font-size: 0.82rem; font-weight: 700;
 }
 .f-track {
-  flex: 1;
-  height: 9px;
-  background: rgba(255,255,255,0.15);
-  border-radius: 99px;
-  overflow: hidden;
+  flex: 1; height: 9px; background: rgba(255,255,255,0.15);
+  border-radius: 99px; overflow: hidden;
 }
 .f-track i {
-  display: block;
-  height: 100%;
-  width: 0%;
+  display: block; height: 100%; width: 0%;
   background: linear-gradient(90deg, var(--accent), #ffc928, #22c55e);
   transition: width 0.25s;
 }
 .live-pill {
-  background: rgba(255,255,255,0.12);
-  padding: 4px 10px;
-  border-radius: 99px;
-  color: #ffc928;
-  white-space: nowrap;
+  background: rgba(255,255,255,0.12); padding: 4px 10px;
+  border-radius: 99px; color: #ffc928; white-space: nowrap;
 }
 
-/* ===== DASHBOARD REKAP ===== */
 .kpi-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 12px; margin-bottom: 18px;
 }
 .kpi-box {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--kc, var(--accent));
-  border-radius: 18px;
-  padding: 16px;
-  box-shadow: 0 8px 20px rgba(140,90,40,0.06);
+  background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--kc, var(--accent));
+  border-radius: 18px; padding: 16px; box-shadow: 0 8px 20px rgba(140,90,40,0.06);
 }
 .kpi-box span { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
 .kpi-box b { display: block; font-family: var(--head); font-size: 1.9rem; line-height: 1.15; }
 
 .mod-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px; margin-bottom: 18px;
 }
 .mod-stat-card {
-  background: #fffcf8;
-  border: 1.5px solid var(--line);
-  border-radius: 16px;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  cursor: pointer;
-  transition: all 0.18s;
+  background: #fffcf8; border: 1.5px solid var(--line); border-radius: 16px;
+  padding: 14px; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; cursor: pointer; transition: all 0.18s;
 }
-.mod-stat-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-}
+.mod-stat-card:hover { transform: translateY(-2px); border-color: var(--accent); }
 
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
@@ -984,12 +474,8 @@ th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid var(--li
 th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
 tbody tr:hover { background: #fff6ec; }
 .tag-score {
-  display: inline-block;
-  padding: 3px 9px;
-  border-radius: 99px;
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.76rem;
+  display: inline-block; padding: 3px 9px; border-radius: 99px;
+  color: #fff; font-weight: 800; font-size: 0.76rem;
 }
 
 .view-sec { display: none; }
@@ -1009,10 +495,8 @@ tbody tr:hover { background: #fff6ec; }
 </head>
 <body>
 
-<!-- BACKDROP MOBILE -->
 <div class="scrim" id="scrim"></div>
 
-<!-- ============ SIDEBAR VALIDASI LEADER ============ -->
 <aside class="sidebar" id="sidebar">
   <div class="side-top">
     <div class="brand">
@@ -1022,7 +506,7 @@ tbody tr:hover { background: #fff6ec; }
         <small>Geprekin Aja • Standar Outlet</small>
       </div>
     </div>
-    <button class="side-close-btn" id="btnCloseSide" title="Tutup Sidebar" aria-label="Tutup Sidebar">✕</button>
+    <button type="button" class="side-close-btn" id="btnCloseSide" title="Tutup Sidebar" aria-label="Tutup Sidebar">✕</button>
   </div>
 
   <div class="candidate-tracker">
@@ -1053,11 +537,9 @@ tbody tr:hover { background: #fff6ec; }
   </div>
 </aside>
 
-<!-- ============ AREA KONTEN UTAMA ============ -->
 <main class="app-main">
   <div class="container">
 
-    <!-- STICKY TOPBAR -->
     <div class="topbar">
       <div class="topbar-left">
         <button type="button" class="toggle-btn" id="btnToggleSide" aria-label="Buka atau Tutup Sidebar">
@@ -1078,10 +560,8 @@ tbody tr:hover { background: #fff6ec; }
       </div>
     </div>
 
-    <!-- ============ TAMPILAN FORMULIR MATERI ============ -->
     <section class="view-sec active" id="viewForm">
 
-      <!-- HERO DINAMIS -->
       <header class="hero" id="heroBanner" data-emoji="🍗">
         <div class="hero-tag" id="heroTag">MODUL 1 DARI 6 • VALIDASI LEADER</div>
         <h1 id="heroTitle">Validasi SOP Ayam Leader</h1>
@@ -1093,7 +573,6 @@ tbody tr:hover { background: #fff6ec; }
         </div>
       </header>
 
-      <!-- PANDUAN 5 LEVEL KOMPETENSI (BISA BUKA-TUTUP) -->
       <div class="level-box" id="levelBox">
         <div class="level-head" id="levelToggle">
           <div class="level-head-title">🎖️ Panduan 5 Level Kompetensi Leader</div>
@@ -1128,7 +607,6 @@ tbody tr:hover { background: #fff6ec; }
         </div>
       </div>
 
-      <!-- FORM VALIDASI -->
       <form id="validationForm">
         <div class="card">
           <h2 class="card-title">👤 Identitas Kandidat &amp; Validator</h2>
@@ -1152,7 +630,6 @@ tbody tr:hover { background: #fff6ec; }
               <input type="text" id="fBuddy" required placeholder="Nama pendamping / validator..." />
             </div>
 
-            <!-- Khusus SOP Nasi memiliki Area Manager -->
             <div class="field" id="wrapAreaMgr" style="display:none">
               <label for="fAreaMgr">Area Manager <span class="req">*</span></label>
               <select id="fAreaMgr">
@@ -1188,12 +665,10 @@ tbody tr:hover { background: #fff6ec; }
           </div>
         </div>
 
-        <!-- DAFTAR PERTANYAAN DINAMIS -->
         <div class="card">
           <h2 class="card-title" id="qSectionTitle">📝 Daftar Uji Kompetensi</h2>
           <p class="card-sub" id="qSectionSub">Pilih nilai 1 sampai 5 sesuai demonstrasi aktual kandidat di lapangan.</p>
 
-          <!-- Muncul khusus pada modul Sambal, Gangnam & Timun -->
           <div class="region-toggle-bar" id="nonJatimBar" style="display:none">
             <div>
               <b>🥒 Pengaturan Area Timun (Nomor 12 &amp; 13):</b>
@@ -1211,3 +686,824 @@ tbody tr:hover { background: #fff6ec; }
             <label for="fCatatan">Catatan Observasi / Feedback Validator (Opsional)</label>
             <textarea id="fCatatan" rows="3" placeholder="Tuliskan temuan praktik, poin yang perlu re-training, atau apresiasi..."></textarea>
           </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="btnSubmit">✅ Simpan &amp; Hitung Skor</button>
+            <button type="button" class="btn btn-soft" id="btnResetScores">🧹 Reset Nilai Modul</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="result-panel" id="resultPanel">
+        <div class="rank-banner">
+          <div class="rank-badge-big">
+            <div class="ico" id="resRankIco">👑</div>
+            <div>
+              <small id="resRankSub">LEVEL KOMPETENSI TERCAPAI</small>
+              <strong id="resRankTitle">Level 5 • Ahli (Panglima)</strong>
+            </div>
+          </div>
+          <span class="pass-pill ok" id="resPassBadge">LULUS VALIDASI</span>
+        </div>
+
+        <div class="res-metrics">
+          <div class="metric-card"><span>Total Skor</span><b id="resTotal">0</b></div>
+          <div class="metric-card"><span>Rata-Rata (1–5)</span><b id="resAvg">0.00</b></div>
+          <div class="metric-card"><span>Persentase</span><b id="resPct">0%</b></div>
+        </div>
+
+        <pre class="summary-box" id="resSummary"></pre>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-green" id="btnCopySummary">📋 Salin Ringkasan</button>
+          <button type="button" class="btn btn-primary" id="btnGoDash">📊 Lihat di Dashboard Rekap</button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="view-sec" id="viewDash">
+      <div class="card">
+        <h2 class="card-title">📊 Dashboard Rekap Validasi Leader</h2>
+        <p class="card-sub">Rekapitulasi hasil validasi yang tersimpan di browser perangkat ini.</p>
+
+        <div class="kpi-row">
+          <div class="kpi-box" style="--kc:#f26a12"><span>Total Validasi</span><b id="kpiTotal">0</b></div>
+          <div class="kpi-box" style="--kc:#16a34a"><span>Rata-Rata Skor</span><b id="kpiAvg">0.00</b></div>
+          <div class="kpi-box" style="--kc:#2563eb"><span>Tingkat Lulus (≥3.0)</span><b id="kpiPass">0%</b></div>
+        </div>
+
+        <div class="mod-stat-grid" id="modStatGrid"></div>
+
+        <div class="btn-row" style="margin-bottom:14px">
+          <button type="button" class="btn btn-green" id="btnExportCsv">⬇️ Ekspor CSV</button>
+          <button type="button" class="btn btn-soft" id="btnClearHistory">🗑️ Hapus Semua Riwayat</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Kandidat</th>
+                <th>Outlet</th>
+                <th>Modul</th>
+                <th>Ke-</th>
+                <th>Rata-Rata</th>
+                <th>Level</th>
+              </tr>
+            </thead>
+            <tbody id="rekapTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<div class="float-bar" id="floatBar">
+  <div class="float-in">
+    <span id="floatLabel">Terjawab: 0 / 10</span>
+    <div class="f-track"><i id="floatBarFill"></i></div>
+    <span class="live-pill" id="floatAvg">Rata-rata: -</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  const STORAGE_RECORDS = "geprekin_validasi_records_v1";
+  const STORAGE_IDENTITY = "geprekin_validasi_identity_v1";
+
+  const TERRITORY_MANAGERS = [
+    "TM Jatim 1 - Surabaya & Sidoarjo",
+    "TM Jatim 2 - Malang & Pasuruan",
+    "TM Jawa Tengah & DIY",
+    "TM Jawa Barat",
+    "TM Jabodetabek",
+    "TM Luar Jawa"
+  ];
+
+  const AREA_MANAGERS = [
+    "AM Area 1",
+    "AM Area 2",
+    "AM Area 3",
+    "AM Area 4"
+  ];
+
+  const SCALE_LABELS = {
+    1: "Pemula",
+    2: "Dasar",
+    3: "Terampil",
+    4: "Mahir",
+    5: "Ahli"
+  };
+
+  const MODULES = [
+    {
+      id: "ayam",
+      code: "MODUL 1 DARI 6",
+      shortTitle: "SOP Ayam",
+      sub: "Pemotongan, thawing & goreng",
+      title: "Validasi SOP Ayam Leader",
+      desc: "Pengujian kompetensi standar pemotongan, thawing, kontrol suhu minyak 150°C, breading, hingga penggorengan dan display produk.",
+      emoji: "🍗",
+      color1: "#f26a12",
+      color2: "#d6243f",
+      showAreaMgr: false,
+      hasNonJatim: false,
+      questions: [
+        "Kesiapan area kerja, alat, dan bahan sebelum proses pemotongan & thawing dimulai.",
+        "Ketepatan prosedur thawing ayam sesuai standar suhu dan waktu aman.",
+        "Ketepatan pemotongan ayam sesuai gramasi/standar potongan outlet.",
+        "Pengecekan dan kontrol suhu minyak penggorengan (standar ±150°C).",
+        "Teknik breading (penepungan) ayam agar krispi merata dan tidak menggumpal.",
+        "Pengaturan waktu dan teknik penggorengan hingga matang sempurna.",
+        "Penirisan minyak dan penanganan ayam matang secara higienis.",
+        "Penataan dan rotasi (FIFO) ayam di warmer/display produk.",
+        "Kebersihan area fryer, meja prep, dan peralatan setelah pemakaian.",
+        "Kemampuan mengarahkan kru saat proses produksi jam ramai."
+      ]
+    },
+    {
+      id: "sambal",
+      code: "MODUL 2 DARI 6",
+      shortTitle: "Sambal & Timun",
+      sub: "Racikan sambal, gangnam & timun",
+      title: "Validasi SOP Sambal, Gangnam & Timun",
+      desc: "Standar pengolahan bahan sambal, saus gangnam, kebersihan alat, serta persiapan timun.",
+      emoji: "🌶️",
+      color1: "#dc2626",
+      color2: "#991b1b",
+      showAreaMgr: false,
+      hasNonJatim: true,
+      questions: [
+        "Sortasi dan pencucian bahan baku sambal sebelum diolah.",
+        "Ketepatan takaran bahan dan tingkat kepedasan sesuai resep standar.",
+        "Teknik pengulekan/pengolahan tekstur sambal yang konsisten.",
+        "Kebersihan cobek/wadah saji dan area station sambal.",
+        "Penyimpanan sambal siap saji agar tetap segar dan higienis.",
+        "Ketepatan pengolahan dan kekentalan saus Gangnam sesuai standar.",
+        "Penerapan FIFO pada stok bahan sambal dan saus.",
+        "Kecepatan dan kerapihan plating sambal/saus saat order masuk.",
+        "Pengendalian waste/sisa bahan di akhir shift.",
+        "Pengawasan kepatuhan kru pada standar kebersihan tangan & alat.",
+        "Ketepatan penanganan stok dan kualitas bahan segar.",
+        "Pencucian dan pengupasan timun sesuai standar outlet (Area Non-JATIM).",
+        "Pemotongan timun sesuai ukuran/ketebalan standar penyajian (Area Non-JATIM)."
+      ]
+    },
+    {
+      id: "nasi",
+      code: "MODUL 3 DARI 6",
+      shortTitle: "SOP Nasi",
+      sub: "Takaran beras, air & warmer",
+      title: "Validasi SOP Nasi Leader",
+      desc: "Pengujian ketepatan pencucian beras, rasio air, pemasakan, dan kualitas nasi di warmer.",
+      emoji: "🍚",
+      color1: "#d97706",
+      color2: "#b45309",
+      showAreaMgr: true,
+      hasNonJatim: false,
+      questions: [
+        "Penakaran beras sesuai standar batch masak outlet.",
+        "Pencucian beras dilakukan dengan benar tanpa merusak butiran.",
+        "Ketepatan takaran air sesuai jenis/kondisi beras.",
+        "Pengaturan waktu pemasakan dan resting nasi sebelum diaduk.",
+        "Teknik pengadukan nasi agar pulen dan tidak hancur.",
+        "Kontrol suhu dan kelembaban warmer agar nasi tidak kering/berkerak.",
+        "Penerapan FIFO dan manajemen stok nasi saat peak hour.",
+        "Kebersihan rice cooker, warmer, dan centong nasi."
+      ]
+    },
+    {
+      id: "minuman",
+      code: "MODUL 4 DARI 6",
+      shortTitle: "SOP Minuman",
+      sub: "Takaran es, sirup & kebersihan",
+      title: "Validasi SOP Minuman Leader",
+      desc: "Standar pembuatan minuman dingin/panas, takaran bahan, kebersihan dispenser/blender, dan penyajian.",
+      emoji: "🧋",
+      color1: "#0284c7",
+      color2: "#0369a1",
+      showAreaMgr: false,
+      hasNonJatim: false,
+      questions: [
+        "Kesiapan es batu, bahan baku minuman, dan gelas/cup sebelum buka.",
+        "Ketepatan takaran sirup/bubuk/gula sesuai standar resep.",
+        "Ketepatan takaran es batu dan air/susu sesuai porsi.",
+        "Konsistensi rasa, warna, dan tampilan setiap minuman.",
+        "Kebersihan alat peracik, gelas ukur, dan area beverage station.",
+        "Kecepatan dan ketepatan penyajian pesanan minuman.",
+        "Pengawasan kebersihan dan keamanan stok bahan minuman."
+      ]
+    },
+    {
+      id: "service",
+      code: "MODUL 5 DARI 6",
+      shortTitle: "Service & Kasir",
+      sub: "Hospitality, order & transaksi",
+      title: "Validasi Service & Kasir Leader",
+      desc: "Penilaian standar sambutan pelanggan, akurasi pencatatan pesanan, kecepatan layanan, dan ketertiban kasir.",
+      emoji: "🛎️",
+      color1: "#16a34a",
+      color2: "#15803d",
+      showAreaMgr: false,
+      hasNonJatim: false,
+      questions: [
+        "Sambutan ramah, kontak mata, dan sikap sigap saat tamu datang.",
+        "Ketepatan menginformasikan menu, promo, dan ketersediaan produk.",
+        "Ketelitian input pesanan (level pedas, tambahan, tipe order dine-in/takeaway/delivery).",
+        "Ketertiban transaksi pembayaran dan kesesuaian uang/struk.",
+        "Pengelolaan antrean dan komunikasi antar-tim saat ramai.",
+        "Penanganan komplain atau kendala pelanggan dengan sopan dan solutif.",
+        "Kerapihan area kasir, meja makan, dan kenyamanan ruang tunggu.",
+        "Penutupan shift/rekap kasir sesuai prosedur outlet."
+      ]
+    },
+    {
+      id: "leadership",
+      code: "MODUL 6 DARI 6",
+      shortTitle: "Leadership & KPI",
+      sub: "Briefing, coaching & target outlet",
+      title: "Validasi Leadership & KPI Leader",
+      desc: "Evaluasi kepemimpinan harian leader: briefing shift, pembagian tugas, coaching kru, dan pencapaian target outlet.",
+      emoji: "🏆",
+      color1: "#7c3aed",
+      color2: "#5b21b6",
+      showAreaMgr: false,
+      hasNonJatim: false,
+      questions: [
+        "Pelaksanaan briefing pembukaan/pergantian shift yang jelas dan terarah.",
+        "Pembagian jobdesk kru yang adil dan sesuai kapasitas tim.",
+        "Kemampuan memantau ritme kerja dan mengatasi bottleneck di lapangan.",
+        "Pemberian feedback/coaching yang membangun kepada kru.",
+        "Keteladanan dalam kedisiplinan waktu, grooming, dan kepatuhan SOP.",
+        "Pemahaman terhadap target penjualan, food cost, dan waste outlet.",
+        "Komunikasi efektif dengan sesama leader, validator, dan manajemen."
+      ]
+    }
+  ];
+
+  let currentModIdx = 0;
+  let activeView = "form";
+  const answersByMod = {};
+  MODULES.forEach((m) => { answersByMod[m.id] = {}; });
+
+  const $ = (id) => document.getElementById(id);
+
+  function loadRecords() {
+    try {
+      const raw = localStorage.getItem(STORAGE_RECORDS);
+      return raw ? JSON.parse(raw) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveRecords(list) {
+    try {
+      localStorage.setItem(STORAGE_RECORDS, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function loadIdentity() {
+    try {
+      const raw = localStorage.getItem(STORAGE_IDENTITY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveIdentityToStorage() {
+    const valKe = document.querySelector('input[name="validasiKe"]:checked');
+    const data = {
+      email: $("fEmail").value,
+      candEmail: $("fCandEmail").value,
+      nama: $("fNama").value,
+      buddy: $("fBuddy").value,
+      areaMgr: $("fAreaMgr").value,
+      territoryMgr: $("fTerritoryMgr").value,
+      outlet: $("fOutlet").value,
+      tanggal: $("fTanggal").value,
+      validasiKe: valKe ? valKe.value : "1"
+    };
+    try {
+      localStorage.setItem(STORAGE_IDENTITY, JSON.stringify(data));
+    } catch (_) {}
+    updateCandidateLabel();
+  }
+
+  function updateCandidateLabel() {
+    const nama = $("fNama").value.trim();
+    $("activeCandidateLabel").textContent = nama
+      ? `👤 Kandidat: ${nama}`
+      : "👤 Kandidat: Belum diisi";
+  }
+
+  function populateSelects() {
+    const tmSel = $("fTerritoryMgr");
+    TERRITORY_MANAGERS.forEach((tm) => {
+      const opt = document.createElement("option");
+      opt.value = tm;
+      opt.textContent = tm;
+      tmSel.appendChild(opt);
+    });
+
+    const amSel = $("fAreaMgr");
+    AREA_MANAGERS.forEach((am) => {
+      const opt = document.createElement("option");
+      opt.value = am;
+      opt.textContent = am;
+      amSel.appendChild(opt);
+    });
+
+    const saved = loadIdentity();
+    if (saved) {
+      $("fEmail").value = saved.email || "";
+      $("fCandEmail").value = saved.candEmail || "";
+      $("fNama").value = saved.nama || "";
+      $("fBuddy").value = saved.buddy || "";
+      $("fAreaMgr").value = saved.areaMgr || "";
+      $("fTerritoryMgr").value = saved.territoryMgr || "";
+      $("fOutlet").value = saved.outlet || "";
+      $("fTanggal").value = saved.tanggal || new Date().toISOString().slice(0, 10);
+      if (saved.validasiKe) {
+        const radio = document.querySelector(`input[name="validasiKe"][value="${saved.validasiKe}"]`);
+        if (radio) radio.checked = true;
+      }
+    } else {
+      $("fTanggal").value = new Date().toISOString().slice(0, 10);
+    }
+    updateCandidateLabel();
+  }
+
+  function getActiveQuestionIndices(mod) {
+    const nonJatimActive = $("chkNonJatim").checked;
+    const indices = [];
+    mod.questions.forEach((_, idx) => {
+      if (mod.hasNonJatim && (idx === 11 || idx === 12) && !nonJatimActive) {
+        return;
+      }
+      indices.push(idx);
+    });
+    return indices;
+  }
+
+  function renderNav() {
+    const nav = $("moduleNav");
+    nav.innerHTML = "";
+    let completedCount = 0;
+
+    MODULES.forEach((mod, idx) => {
+      const activeIdxList = getActiveQuestionIndices(mod);
+      const ansMap = answersByMod[mod.id] || {};
+      const answeredCount = activeIdxList.filter((i) => ansMap[i] >= 1 && ansMap[i] <= 5).length;
+      const isComplete = activeIdxList.length > 0 && answeredCount === activeIdxList.length;
+      if (isComplete) completedCount++;
+
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "nav-item" + (activeView === "form" && idx === currentModIdx ? " active" : "");
+      item.style.setProperty("--item-c", mod.color1);
+      item.style.setProperty("--item-c2", mod.color2);
+      item.innerHTML = `
+        <div class="nav-ico">${mod.emoji}</div>
+        <div class="nav-info">
+          <span class="nav-title">${mod.shortTitle}</span>
+          <span class="nav-sub">${mod.sub}</span>
+        </div>
+        <span class="nav-badge ${isComplete ? "done" : ""}">${answeredCount}/${activeIdxList.length}</span>
+      `;
+      item.addEventListener("click", () => {
+        selectModule(idx);
+        if (window.innerWidth <= 900) {
+          setSidebarOpen(false);
+        }
+      });
+      nav.appendChild(item);
+    });
+
+    $("sessionModCount").textContent = `${completedCount} / ${MODULES.length} Materi`;
+    $("sessionModBar").style.width = `${(completedCount / MODULES.length) * 100}%`;
+    $("navDash").classList.toggle("active", activeView === "dashboard");
+  }
+
+  function renderQuestions() {
+    const mod = MODULES[currentModIdx];
+    const container = $("questionsContainer");
+    const nonJatimActive = $("chkNonJatim").checked;
+    const ansMap = answersByMod[mod.id] || {};
+    container.innerHTML = "";
+
+    mod.questions.forEach((qText, idx) => {
+      const isNonJatimQ = mod.hasNonJatim && (idx === 11 || idx === 12);
+      const isDisabled = isNonJatimQ && !nonJatimActive;
+      const currentVal = !isDisabled ? ansMap[idx] : undefined;
+
+      const card = document.createElement("div");
+      card.className =
+        "q-card" +
+        (currentVal ? " answered" : "") +
+        (isDisabled ? " disabled-q" : "");
+
+      const metaTag = isNonJatimQ
+        ? `<span class="q-meta-tag">NON-JATIM</span>`
+        : "";
+
+      let scaleHtml = "";
+      for (let v = 1; v <= 5; v++) {
+        const checkedAttr = currentVal === v ? "checked" : "";
+        const disabledAttr = isDisabled ? "disabled" : "";
+        scaleHtml += `
+          <label class="sc-btn">
+            <input type="radio" name="q_${mod.id}_${idx}" value="${v}" ${checkedAttr} ${disabledAttr} />
+            <div class="sc-face">
+              <b>${v}</b>
+              <small>${SCALE_LABELS[v]}</small>
+            </div>
+          </label>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="q-top">
+          <div class="q-num">${idx + 1}</div>
+          <div class="q-title">${qText}${metaTag}</div>
+        </div>
+        <div class="scale-group">${scaleHtml}</div>
+      `;
+
+      card.querySelectorAll('input[type="radio"]').forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          const val = Number(e.target.value);
+          answersByMod[mod.id][idx] = val;
+          renderQuestions();
+          updateProgressBar();
+          renderNav();
+        });
+      });
+
+      container.appendChild(card);
+    });
+
+    updateProgressBar();
+  }
+
+  function updateProgressBar() {
+    const mod = MODULES[currentModIdx];
+    const activeIndices = getActiveQuestionIndices(mod);
+    const ansMap = answersByMod[mod.id] || {};
+    const vals = activeIndices
+      .map((i) => ansMap[i])
+      .filter((v) => typeof v === "number" && v >= 1 && v <= 5);
+
+    const totalQ = activeIndices.length;
+    const count = vals.length;
+    const pct = totalQ > 0 ? (count / totalQ) * 100 : 0;
+
+    $("floatLabel").textContent = `Terjawab: ${count} / ${totalQ}`;
+    $("floatBarFill").style.width = `${pct}%`;
+
+    if (count > 0) {
+      const avg = vals.reduce((a, b) => a + b, 0) / count;
+      $("floatAvg").textContent = `Rata-rata: ${avg.toFixed(2)}`;
+    } else {
+      $("floatAvg").textContent = "Rata-rata: -";
+    }
+  }
+
+  function selectModule(idx) {
+    currentModIdx = idx;
+    const mod = MODULES[idx];
+
+    document.documentElement.style.setProperty("--accent", mod.color1);
+    document.documentElement.style.setProperty("--accent-2", mod.color2);
+    document.documentElement.style.setProperty("--accent-soft", "rgba(242, 106, 18, 0.14)");
+
+    $("topModuleTitle").textContent = mod.title;
+    $("heroBanner").setAttribute("data-emoji", mod.emoji);
+    $("heroTag").textContent = `${mod.code} • VALIDASI LEADER`;
+    $("heroTitle").textContent = mod.title;
+    $("heroDesc").textContent = mod.desc;
+
+    $("wrapAreaMgr").style.display = mod.showAreaMgr ? "block" : "none";
+    $("fAreaMgr").required = Boolean(mod.showAreaMgr);
+
+    $("nonJatimBar").style.display = mod.hasNonJatim ? "flex" : "none";
+
+    const activeCount = getActiveQuestionIndices(mod).length;
+    $("heroQCount").textContent = `📋 ${activeCount} Indikator Praktik`;
+
+    $("resultPanel").classList.remove("show");
+    showView("form");
+    renderQuestions();
+    renderNav();
+  }
+
+  function showView(viewName) {
+    activeView = viewName;
+    $("viewForm").classList.toggle("active", viewName === "form");
+    $("viewDash").classList.toggle("active", viewName === "dashboard");
+    $("floatBar").classList.toggle("hide", viewName !== "form");
+    renderNav();
+    if (viewName === "dashboard") {
+      renderDashboard();
+    }
+  }
+
+  function setSidebarOpen(open) {
+    document.body.classList.toggle("side-closed", !open);
+    $("toggleIcon").textContent = open ? "✕" : "☰";
+    if (window.innerWidth <= 900) {
+      $("scrim").classList.toggle("show", open);
+    } else {
+      $("scrim").classList.remove("show");
+    }
+  }
+
+  function getLevelInfo(avg) {
+    if (avg >= 4.5) return { level: 5, name: "Ahli (Panglima)", ico: "👑", color: "#2563eb" };
+    if (avg >= 3.75) return { level: 4, name: "Mahir (Komandan)", ico: "🎖️", color: "#16a34a" };
+    if (avg >= 3.0) return { level: 3, name: "Terampil (Petarung)", ico: "🔥", color: "#eab308" };
+    if (avg >= 2.0) return { level: 2, name: "Dasar (Pejuang)", ico: "⚔️", color: "#f97316" };
+    return { level: 1, name: "Pemula (Pasukan)", ico: "🛡️", color: "#dc2626" };
+  }
+
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    saveIdentityToStorage();
+
+    const mod = MODULES[currentModIdx];
+    const activeIndices = getActiveQuestionIndices(mod);
+    const ansMap = answersByMod[mod.id] || {};
+    const missing = activeIndices.filter((i) => !(ansMap[i] >= 1 && ansMap[i] <= 5));
+
+    if (missing.length > 0) {
+      alert(`Masih ada ${missing.length} indikator yang belum dinilai (Nomor: ${missing.map((n) => n + 1).join(", ")}).`);
+      return;
+    }
+
+    const scores = activeIndices.map((i) => ansMap[i]);
+    const total = scores.reduce((a, b) => a + b, 0);
+    const maxTotal = activeIndices.length * 5;
+    const avg = total / activeIndices.length;
+    const pct = Math.round((total / maxTotal) * 100);
+    const lvl = getLevelInfo(avg);
+    const passed = avg >= 3.0;
+
+    const valKeRadio = document.querySelector('input[name="validasiKe"]:checked');
+    const valKe = valKeRadio ? valKeRadio.value : "1";
+
+    const record = {
+      id: Date.now(),
+      tanggal: $("fTanggal").value,
+      validatorEmail: $("fEmail").value.trim(),
+      candidateEmail: $("fCandEmail").value.trim(),
+      candidateName: $("fNama").value.trim(),
+      buddy: $("fBuddy").value.trim(),
+      areaMgr: mod.showAreaMgr ? $("fAreaMgr").value : "-",
+      territoryMgr: $("fTerritoryMgr").value,
+      outlet: $("fOutlet").value.trim(),
+      validasiKe: valKe,
+      moduleId: mod.id,
+      moduleTitle: mod.title,
+      total,
+      maxTotal,
+      avg: Number(avg.toFixed(2)),
+      pct,
+      level: lvl.level,
+      levelName: lvl.name,
+      passed,
+      catatan: $("fCatatan").value.trim()
+    };
+
+    const records = loadRecords();
+    records.unshift(record);
+    saveRecords(records);
+    updateSavedCounters();
+
+    $("resRankIco").textContent = lvl.ico;
+    $("resRankTitle").textContent = `Level ${lvl.level} • ${lvl.name}`;
+    const passBadge = $("resPassBadge");
+    passBadge.textContent = passed ? "LULUS VALIDASI" : "PERLU RE-TRAINING";
+    passBadge.className = "pass-pill " + (passed ? "ok" : "re");
+
+    $("resTotal").textContent = `${total}/${maxTotal}`;
+    $("resAvg").textContent = avg.toFixed(2);
+    $("resPct").textContent = `${pct}%`;
+
+    $("resSummary").textContent = [
+      `Modul      : ${record.moduleTitle}`,
+      `Kandidat   : ${record.candidateName} (${record.candidateEmail})`,
+      `Validator  : ${record.buddy} (${record.validatorEmail})`,
+      `Outlet     : ${record.outlet} | ${record.territoryMgr}`,
+      `Tanggal    : ${record.tanggal} | Validasi Ke-${record.validasiKe}`,
+      `Hasil      : Level ${lvl.level} (${lvl.name}) — ${passed ? "LULUS" : "RE-TRAINING"}`,
+      record.catatan ? `Catatan    : ${record.catatan}` : null
+    ].filter(Boolean).join("\n");
+
+    $("resultPanel").classList.add("show");
+    $("resultPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function updateSavedCounters() {
+    const count = loadRecords().length;
+    $("totalSavedBadge").textContent = String(count);
+    $("footerSavedCount").textContent = String(count);
+  }
+
+  function renderDashboard() {
+    const records = loadRecords();
+    const total = records.length;
+    $("kpiTotal").textContent = String(total);
+
+    if (total === 0) {
+      $("kpiAvg").textContent = "0.00";
+      $("kpiPass").textContent = "0%";
+    } else {
+      const avgAll = records.reduce((acc, r) => acc + Number(r.avg || 0), 0) / total;
+      const passCount = records.filter((r) => r.passed).length;
+      $("kpiAvg").textContent = avgAll.toFixed(2);
+      $("kpiPass").textContent = `${Math.round((passCount / total) * 100)}%`;
+    }
+
+    const statGrid = $("modStatGrid");
+    statGrid.innerHTML = "";
+    MODULES.forEach((mod, idx) => {
+      const modRecs = records.filter((r) => r.moduleId === mod.id);
+      const avgMod = modRecs.length
+        ? (modRecs.reduce((a, b) => a + Number(b.avg || 0), 0) / modRecs.length).toFixed(2)
+        : "-";
+      const card = document.createElement("div");
+      card.className = "mod-stat-card";
+      card.innerHTML = `
+        <div>
+          <strong>${mod.emoji} ${mod.shortTitle}</strong>
+          <div style="font-size:0.76rem;color:var(--muted)">${modRecs.length} data tersimpan</div>
+        </div>
+        <span class="tag-score" style="background:${mod.color1}">Avg ${avgMod}</span>
+      `;
+      card.addEventListener("click", () => selectModule(idx));
+      statGrid.appendChild(card);
+    });
+
+    const tbody = $("rekapTableBody");
+    tbody.innerHTML = "";
+    if (records.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted)">Belum ada data validasi tersimpan.</td></tr>`;
+      return;
+    }
+
+    records.forEach((r) => {
+      const lvl = getLevelInfo(Number(r.avg || 0));
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${r.tanggal || "-"}</td>
+        <td><strong>${escapeHtml(r.candidateName)}</strong></td>
+        <td>${escapeHtml(r.outlet)}</td>
+        <td>${escapeHtml(r.moduleTitle)}</td>
+        <td>Ke-${r.validasiKe}</td>
+        <td><strong>${Number(r.avg).toFixed(2)}</strong></td>
+        <td><span class="tag-score" style="background:${lvl.color}">L${r.level} • ${lvl.name}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function exportCsv() {
+    const records = loadRecords();
+    if (!records.length) {
+      alert("Belum ada data untuk diekspor.");
+      return;
+    }
+    const headers = [
+      "Tanggal", "Kandidat", "Email Kandidat", "Validator", "Email Validator",
+      "Outlet", "Territory Manager", "Area Manager", "Modul", "Validasi Ke-",
+      "Total Skor", "Maks Skor", "Rata-Rata", "Persentase", "Level", "Status", "Catatan"
+    ];
+    const rows = records.map((r) => [
+      r.tanggal, r.candidateName, r.candidateEmail, r.buddy, r.validatorEmail,
+      r.outlet, r.territoryMgr, r.areaMgr, r.moduleTitle, r.validasiKe,
+      r.total, r.maxTotal, r.avg, r.pct + "%", `Level ${r.level} - ${r.levelName}`,
+      r.passed ? "LULUS" : "RE-TRAINING", r.catatan || ""
+    ]);
+
+    const csvContent = [headers, ...rows]
+      .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+
+    const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `rekap-validasi-leader-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function resetCurrentModuleScores() {
+    const mod = MODULES[currentModIdx];
+    answersByMod[mod.id] = {};
+    $("resultPanel").classList.remove("show");
+    renderQuestions();
+    renderNav();
+  }
+
+  function resetForNewCandidate() {
+    ["fCandEmail", "fNama", "fBuddy", "fOutlet", "fCatatan"].forEach((id) => {
+      $(id).value = "";
+    });
+    const firstRadio = document.querySelector('input[name="validasiKe"][value="1"]');
+    if (firstRadio) firstRadio.checked = true;
+    Object.keys(answersByMod).forEach((k) => { answersByMod[k] = {}; });
+    $("resultPanel").classList.remove("show");
+    saveIdentityToStorage();
+    renderQuestions();
+    renderNav();
+    $("fNama").focus();
+  }
+
+  function bindEvents() {
+    $("btnToggleSide").addEventListener("click", () => {
+      const isClosed = document.body.classList.contains("side-closed");
+      setSidebarOpen(isClosed);
+    });
+    $("btnCloseSide").addEventListener("click", () => setSidebarOpen(false));
+    $("scrim").addEventListener("click", () => setSidebarOpen(false));
+
+    $("navDash").addEventListener("click", () => {
+      showView("dashboard");
+      if (window.innerWidth <= 900) setSidebarOpen(false);
+    });
+    $("btnQuickDash").addEventListener("click", () => showView("dashboard"));
+    $("btnGoDash").addEventListener("click", () => showView("dashboard"));
+
+    $("btnNewCandidate").addEventListener("click", resetForNewCandidate);
+    $("btnResetScores").addEventListener("click", resetCurrentModuleScores);
+    $("validationForm").addEventListener("submit", handleFormSubmit);
+
+    $("levelToggle").addEventListener("click", () => {
+      const box = $("levelBox");
+      const collapsed = box.classList.toggle("collapsed");
+      $("levelToggleTxt").textContent = collapsed ? "Tampilkan ▼" : "Sembunyikan ▲";
+    });
+
+    $("chkNonJatim").addEventListener("change", () => {
+      const activeCount = getActiveQuestionIndices(MODULES[currentModIdx]).length;
+      $("heroQCount").textContent = `📋 ${activeCount} Indikator Praktik`;
+      renderQuestions();
+      renderNav();
+    });
+
+    ["fEmail", "fCandEmail", "fNama", "fBuddy", "fAreaMgr", "fTerritoryMgr", "fOutlet", "fTanggal"].forEach((id) => {
+      $(id).addEventListener("input", saveIdentityToStorage);
+      $(id).addEventListener("change", saveIdentityToStorage);
+    });
+    document.querySelectorAll('input[name="validasiKe"]').forEach((r) => {
+      r.addEventListener("change", saveIdentityToStorage);
+    });
+
+    $("btnCopySummary").addEventListener("click", () => {
+      const txt = $("resSummary").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => alert("Ringkasan berhasil disalin!"));
+      } else {
+        alert("Ringkasan siap disalin secara manual dari kotak di atas.");
+      }
+    });
+
+    $("btnExportCsv").addEventListener("click", exportCsv);
+    $("btnClearHistory").addEventListener("click", () => {
+      if (!loadRecords().length) return;
+      if (confirm("Yakin ingin menghapus semua riwayat validasi tersimpan?")) {
+        saveRecords([]);
+        updateSavedCounters();
+        renderDashboard();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) {
+        $("scrim").classList.remove("show");
+      }
+    });
+  }
+
+  populateSelects();
+  bindEvents();
+  updateSavedCounters();
+  selectModule(0);
+})();
+</script>
+</body>
+</html>
