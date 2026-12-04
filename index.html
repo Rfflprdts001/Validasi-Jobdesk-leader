@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Validasi Leader - Geprekin Aja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --side-w: 292px;
+  --bg: #fff7ed;
+  --bg-2: #ffedd5;
+  --surface: #ffffff;
+  --ink: #1e2433;
+  --muted: #687086;
+  --line: #efe2d2;
+  --dark: #1f2435;
+  --dark-2: #2b3248;
+  --accent: #f26a12;
+  --accent-2: #d6243f;
+  --accent-soft: rgba(242, 106, 18, 0.12);
+  --green: #16a34a;
+  --yellow: #eab308;
+  --red: #dc2626;
+  --head: "Baloo 2", system-ui, sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--body);
+  color: var(--ink);
+  background: radial-gradient(circle at 85% 5%, rgba(242,106,18,.12), transparent 40%),
+              linear-gradient(160deg, var(--bg), var(--bg-2)) fixed;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* ===== SIDEBAR BUKA-TUTUP ===== */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--side-w);
+  background: linear-gradient(185deg, #252b3f 0%, #191d2b 100%);
+  color: #eef1f8;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px;
+  box-shadow: 10px 0 32px rgba(15, 18, 28, 0.22);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.side-closed .sidebar {
+  transform: translateX(-100%);
+  box-shadow: none;
+}
+
+.side-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 6px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f26a12, #d6243f);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  box-shadow: 0 6px 16px rgba(242, 106, 18, 0.38);
+  flex-shrink: 0;
+}
+.brand-txt b {
+  display: block;
+  font-family: var(--head);
+  font-size: 1.22rem;
+  line-height: 1.05;
+  letter-spacing: 0.3px;
+  color: #fff;
+}
+.brand-txt small {
+  color: #9ca5be;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.side-close-btn {
+  background: rgba(255,255,255,0.08);
+  color: #dce1f0;
+  border: 1px solid rgba(255,255,255,0.1);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  transition: all 0.18s;
+}
+.side-close-btn:hover {
+  background: rgba(242,106,18,0.25);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* Tracker kandidat di sidebar */
+.candidate-tracker {
+  margin: 14px 4px 10px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.ct-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  color: #b8c0d8;
+  margin-bottom: 7px;
+  font-weight: 700;
+}
+.ct-row span:last-child {
+  color: #ffc928;
+}
+.ct-bar {
+  height: 7px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.ct-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f26a12, #ffc928, #22c55e);
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+.ct-name {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: #e5e9f5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-section-label {
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: #7f88a4;
+  font-weight: 800;
+  margin: 10px 8px 6px;
+}
+
+.side-nav {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-right: 3px;
+}
+.side-nav::-webkit-scrollbar { width: 5px; }
+.side-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 99px; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 11px;
+  border-radius: 14px;
+  color: #d3d9ec;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+  position: relative;
+}
+.nav-item:hover {
+  background: rgba(255,255,255,0.07);
+  transform: translateX(3px);
+  color: #fff;
+}
+.nav-item.active {
+  background: linear-gradient(135deg, var(--item-c, var(--accent)), var(--item-c2, var(--accent-2)));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+  border-color: rgba(255,255,255,0.18);
+}
+.nav-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: rgba(255,255,255,0.09);
+  display: grid;
+  place-items: center;
+  font-size: 1.12rem;
+  flex-shrink: 0;
+}
+.nav-item.active .nav-ico {
+  background: rgba(255,255,255,0.22);
+}
+.nav-info {
+  flex: 1;
+  min-width: 0;
+}
+.nav-title {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.22;
+}
+.nav-sub {
+  display: block;
+  font-size: 0.71rem;
+  opacity: 0.78;
+  margin-top: 1px;
+}
+.nav-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.1);
+  color: #d9dff0;
+  flex-shrink: 0;
+}
+.nav-badge.done {
+  background: #22c55e;
+  color: #062812;
+}
+.nav-item.active .nav-badge:not(.done) {
+  background: rgba(0,0,0,0.24);
+  color: #fff;
+}
+
+.side-footer {
+  margin-top: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: #aeb6cf;
+}
+.side-footer b {
+  color: #ffc928;
+  font-family: var(--head);
+  font-size: 1.15rem;
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 18, 28, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 45;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s;
+}
+.scrim.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ===== MAIN AREA & TOPBAR ===== */
+.app-main {
+  margin-left: var(--side-w);
+  min-height: 100vh;
+  padding: 16px 24px 110px;
+  transition: margin-left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.side-closed .app-main {
+  margin-left: 0;
+}
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.topbar {
+  position: sticky;
+  top: 12px;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(140, 90, 40, 0.08);
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--dark);
+  color: #fff;
+  border: none;
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.18s;
+  box-shadow: 0 4px 12px rgba(31,36,53,0.2);
+}
+.toggle-btn:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+.crumb {
+  min-width: 0;
+}
+.crumb small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--accent);
+}
+.crumb strong {
+  display: block;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chip-btn {
+  border: 1.5px solid var(--line);
+  background: #fffaf4;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+.chip-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #fff;
+}
+
+/* ===== HERO BANNER DINAMIS ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: 26px 26px 24px;
+  color: #fff;
+  background: radial-gradient(circle at 92% 18%, rgba(255,255,255,0.18), transparent 42%),
+              linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  box-shadow: 0 16px 36px rgba(180, 60, 20, 0.22);
+  margin-bottom: 18px;
+  transition: background 0.35s ease;
+}
+.hero::after {
+  content: attr(data-emoji);
+  position: absolute;
+  right: 18px;
+  bottom: -14px;
+  font-size: 6.4rem;
+  opacity: 0.18;
+  pointer-events: none;
+  transform: rotate(-10deg);
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(0,0,0,0.22);
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-family: var(--head);
+  font-size: clamp(1.5rem, 3.6vw, 2.15rem);
+  line-height: 1.15;
+}
+.hero p {
+  margin: 0;
+  max-width: 650px;
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.92);
+}
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.hero-pill {
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(4px);
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* ===== PANDUAN 5 LEVEL PANGKAT LEADER ===== */
+.level-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(140, 90, 40, 0.07);
+}
+.level-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+.level-head-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--head);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.level-toggle-txt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(162px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.level-box.collapsed .level-grid {
+  display: none;
+}
+.lvl-card {
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--lc);
+  border-radius: 16px;
+  padding: 12px;
+  background: #fffcf8;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.lvl-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.07);
+}
+.lvl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.lvl-num {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 2px 9px;
+  border-radius: 99px;
+  color: #fff;
+  background: var(--lc);
+}
+.lvl-ico { font-size: 1.25rem; }
+.lvl-card b {
+  display: block;
+  font-size: 0.86rem;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+.lvl-card span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.42;
+}
+
+/* ===== CARD FORM & PERTANYAAN ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 26px rgba(140, 90, 40, 0.08);
+  position: relative;
+}
+.card-title {
+  margin: 0 0 4px;
+  font-family: var(--head);
+  font-size: 1.3rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-sub {
+  margin: 0 0 18px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px 16px;
+}
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.req { color: var(--red); }
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  font: inherit;
+  font-size: 0.9rem;
+  background: #fffaf4;
+  color: var(--ink);
+  transition: all 0.16s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.val-pills {
+  display: flex;
+  gap: 10px;
+}
+.val-pill {
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+}
+.val-pill input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.val-pill span {
+  display: block;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1.5px solid var(--line);
+  background: #fffaf4;
+  font-weight: 800;
+  font-size: 0.88rem;
+  transition: all 0.16s;
+}
+.val-pill input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 14px var(--accent-soft);
+}
+
+/* Banner khusus Non-JATIM (SOP Sambal, Gangnam & Timun) */
+.region-toggle-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #fff4e6;
+  border: 1.5px dashed #f59e0b;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+}
+.switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.switch-wrap input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Item Pertanyaan */
+.q-card {
+  padding: 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  margin-bottom: 12px;
+  background: #fffdfa;
+  transition: all 0.2s ease;
+}
+.q-card:hover {
+  border-color: rgba(242, 106, 18, 0.4);
+}
+.q-card.answered {
+  border-color: rgba(22, 163, 74, 0.38);
+  background: linear-gradient(90deg, rgba(22,163,74,0.03), #ffffff);
+}
+.q-card.disabled-q {
+  opacity: 0.5;
+  background: #f5f2ee;
+}
+.q-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.q-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.q-card.answered .q-num {
+  background: var(--green);
+}
+.q-title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+.q-meta-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.scale-group {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding-left: 44px;
+}
+.sc-btn {
+  position: relative;
+  cursor: pointer;
+}
+.sc-btn input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.sc-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 4px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: #fffaf4;
+  transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sc-face b {
+  font-family: var(--head);
+  font-size: 1.15rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.sc-face small {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.sc-btn:hover .sc-face {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.sc-btn input:checked + .sc-face {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: scale(1.04);
+  box-shadow: 0 6px 16px var(--accent-soft);
+}
+.sc-btn input:checked + .sc-face b,
+.sc-btn input:checked + .sc-face small {
+  color: #fff;
+}
+
+/* Tombol Aksi */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.btn {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.18s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 8px 20px var(--accent-soft);
+}
+.btn-green {
+  background: #eafaf0;
+  color: #15803d;
+  border: 1.5px solid #86efac;
+}
+.btn-soft {
+  background: #f3eae0;
+  color: var(--ink);
+}
+
+/* Kartu Rapor Hasil Validasi */
+.result-panel {
+  display: none;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 24px;
+  padding: 24px;
+  margin-top: 20px;
+  box-shadow: 0 16px 36px rgba(140, 90, 40, 0.14);
+  animation: fadeUp 0.35s ease;
+}
+.result-panel.show { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.rank-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #1f2435, #2f364f);
+  color: #fff;
+  margin-bottom: 16px;
+}
+.rank-badge-big {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.rank-badge-big .ico {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.12);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+}
+.rank-badge-big small {
+  display: block;
+  color: #ffc928;
+  font-weight: 800;
+  font-size: 0.76rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.rank-badge-big strong {
+  font-family: var(--head);
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+.pass-pill {
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+.pass-pill.ok { background: #22c55e; color: #052e16; }
+.pass-pill.re { background: #f97316; color: #fff; }
+
+.res-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.metric-card {
+  background: #fffaf3;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+}
+.metric-card span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+.metric-card b {
+  font-family: var(--head);
+  font-size: 1.85rem;
+  color: var(--ink);
+}
+pre.summary-box {
+  background: #fffaf4;
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+/* ===== FLOATING PROGRESS BAR ===== */
+.float-bar {
+  position: fixed;
+  left: var(--side-w);
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: rgba(25, 29, 43, 0.94);
+  backdrop-filter: blur(8px);
+  color: #eef1f8;
+  padding: 10px 22px;
+  transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.side-closed .float-bar { left: 0; }
+.float-bar.hide { display: none; }
+.float-in {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.f-track {
+  flex: 1;
+  height: 9px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.f-track i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #ffc928, #22c55e);
+  transition: width 0.25s;
+}
+.live-pill {
+  background: rgba(255,255,255,0.12);
+  padding: 4px 10px;
+  border-radius: 99px;
+  color: #ffc928;
+  white-space: nowrap;
+}
+
+/* ===== DASHBOARD REKAP ===== */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.kpi-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--kc, var(--accent));
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(140,90,40,0.06);
+}
+.kpi-box span { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+.kpi-box b { display: block; font-family: var(--head); font-size: 1.9rem; line-height: 1.15; }
+
+.mod-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.mod-stat-card {
+  background: #fffcf8;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.mod-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+tbody tr:hover { background: #fff6ec; }
+.tag-score {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 99px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.76rem;
+}
+
+.view-sec { display: none; }
+.view-sec.active { display: block; animation: fadeUp 0.28s ease; }
+
+@media (max-width: 900px) {
+  .app-main { margin-left: 0; padding: 12px 14px 110px; }
+  .float-bar { left: 0; padding: 10px 14px; }
+}
+@media (max-width: 580px) {
+  .scale-group { padding-left: 0; gap: 6px; }
+  .sc-face small { font-size: 0.6rem; }
+  .card { padding: 16px; }
+  .topbar-actions .chip-btn span.hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- BACKDROP MOBILE -->
+<div class="scrim" id="scrim"></div>
+
+<!-- ============ SIDEBAR VALIDASI LEADER ============ -->
+<aside class="sidebar" id="sidebar">
+  <div class="side-top">
+    <div class="brand">
+      <div class="brand-badge">👑</div>
+      <div class="brand-txt">
+        <b>VALIDASI LEADER</b>
+        <small>Geprekin Aja • Standar Outlet</small>
+      </div>
+    </div>
+    <button class="side-close-btn" id="btnCloseSide" title="Tutup Sidebar" aria-label="Tutup Sidebar">✕</button>
+  </div>
+
+  <div class="candidate-tracker">
+    <div class="ct-row">
+      <span>Progres Materi Sesi Ini</span>
+      <span id="sessionModCount">0 / 6 Materi</span>
+    </div>
+    <div class="ct-bar"><i id="sessionModBar"></i></div>
+    <div class="ct-name" id="activeCandidateLabel">👤 Kandidat: Belum diisi</div>
+  </div>
+
+  <div class="nav-section-label">MATERI VALIDASI LEADER</div>
+  <nav class="side-nav" id="moduleNav"></nav>
+
+  <div class="nav-section-label">REKAPITULASI</div>
+  <a class="nav-item" id="navDash" style="--item-c:#2563eb;--item-c2:#1d4ed8">
+    <div class="nav-ico">📊</div>
+    <div class="nav-info">
+      <span class="nav-title">Dashboard &amp; Rekap</span>
+      <span class="nav-sub">Riwayat &amp; ekspor CSV</span>
+    </div>
+    <span class="nav-badge" id="totalSavedBadge">0</span>
+  </a>
+
+  <div class="side-footer">
+    <span>Total Validasi Tersimpan</span>
+    <b id="footerSavedCount">0</b>
+  </div>
+</aside>
+
+<!-- ============ AREA KONTEN UTAMA ============ -->
+<main class="app-main">
+  <div class="container">
+
+    <!-- STICKY TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="toggle-btn" id="btnToggleSide" aria-label="Buka atau Tutup Sidebar">
+          <span id="toggleIcon">☰</span> <span>Menu Materi</span>
+        </button>
+        <div class="crumb">
+          <small>PORTAL VALIDASI LEADER</small>
+          <strong id="topModuleTitle">Validasi SOP Ayam Leader</strong>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="chip-btn" id="btnNewCandidate" title="Kosongkan identitas untuk menilai kandidat baru">
+          🔄 <span class="hide-sm">Kandidat Baru</span>
+        </button>
+        <button type="button" class="chip-btn" id="btnQuickDash">
+          📊 <span class="hide-sm">Rekap</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ TAMPILAN FORMULIR MATERI ============ -->
+    <section class="view-sec active" id="viewForm">
+
+      <!-- HERO DINAMIS -->
+      <header class="hero" id="heroBanner" data-emoji="🍗">
+        <div class="hero-tag" id="heroTag">MODUL 1 DARI 6 • VALIDASI LEADER</div>
+        <h1 id="heroTitle">Validasi SOP Ayam Leader</h1>
+        <p id="heroDesc">Pengujian kompetensi standar pemotongan, thawing, kontrol suhu minyak 150°C, breading, hingga penggorengan dan display produk.</p>
+        <div class="hero-pills">
+          <span class="hero-pill" id="heroQCount">📋 10 Indikator Praktik</span>
+          <span class="hero-pill">⭐ Skala Level 1 – 5</span>
+          <span class="hero-pill">⚡ Identitas Tersinkron Otomatis</span>
+        </div>
+      </header>
+
+      <!-- PANDUAN 5 LEVEL KOMPETENSI (BISA BUKA-TUTUP) -->
+      <div class="level-box" id="levelBox">
+        <div class="level-head" id="levelToggle">
+          <div class="level-head-title">🎖️ Panduan 5 Level Kompetensi Leader</div>
+          <span class="level-toggle-txt" id="levelToggleTxt">Sembunyikan ▲</span>
+        </div>
+        <div class="level-grid">
+          <div class="lvl-card" style="--lc:#dc2626">
+            <div class="lvl-top"><span class="lvl-num">Level 1</span><span class="lvl-ico">🛡️</span></div>
+            <b>Pemula (Pasukan)</b>
+            <span>Bisa melakukan pekerjaan namun belum sesuai norma &amp; masih harus mendapat supervisi ketat.</span>
+          </div>
+          <div class="lvl-card" style="--lc:#f97316">
+            <div class="lvl-top"><span class="lvl-num">Level 2</span><span class="lvl-ico">⚔️</span></div>
+            <b>Dasar (Pejuang)</b>
+            <span>Mampu melakukan tugas, namun belum konsisten dalam memenuhi norma yang ditetapkan.</span>
+          </div>
+          <div class="lvl-card" style="--lc:#eab308">
+            <div class="lvl-top"><span class="lvl-num">Level 3</span><span class="lvl-ico">🔥</span></div>
+            <b>Terampil (Petarung)</b>
+            <span>Mampu bekerja sesuai norma yang berlaku dan telah memiliki pengalaman melaksanakan tugas.</span>
+          </div>
+          <div class="lvl-card" style="--lc:#16a34a">
+            <div class="lvl-top"><span class="lvl-num">Level 4</span><span class="lvl-ico">🎖️</span></div>
+            <b>Mahir (Komandan)</b>
+            <span>Konsisten sesuai norma, berpengalaman, pemecah masalah &amp; dapat mengajarkan orang lain.</span>
+          </div>
+          <div class="lvl-card" style="--lc:#2563eb">
+            <div class="lvl-top"><span class="lvl-num">Level 5</span><span class="lvl-ico">👑</span></div>
+            <b>Ahli (Panglima)</b>
+            <span>Kemampuan di atas norma, penasihat, mampu membimbing &amp; menjadi teladan rekan kerja.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM VALIDASI -->
+      <form id="validationForm">
+        <div class="card">
+          <h2 class="card-title">👤 Identitas Kandidat &amp; Validator</h2>
+          <p class="card-sub">Data identitas otomatis tersimpan sementara saat Anda berpindah materi di sidebar agar tidak perlu mengetik ulang.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="fEmail">Email Validator <span class="req">*</span></label>
+              <input type="email" id="fEmail" required placeholder="validator@geprekinaja.com" />
+            </div>
+            <div class="field">
+              <label for="fCandEmail"><span id="lblCandEmail">Email Kandidat Leader</span> <span class="req">*</span></label>
+              <input type="email" id="fCandEmail" required placeholder="kandidat@email.com" />
+            </div>
+            <div class="field">
+              <label for="fNama">Nama Lengkap Kandidat <span class="req">*</span></label>
+              <input type="text" id="fNama" required placeholder="Masukkan nama lengkap..." />
+            </div>
+            <div class="field">
+              <label for="fBuddy"><span id="lblBuddy">Nama Leader Buddy's / Validator</span> <span class="req">*</span></label>
+              <input type="text" id="fBuddy" required placeholder="Nama pendamping / validator..." />
+            </div>
+
+            <!-- Khusus SOP Nasi memiliki Area Manager -->
+            <div class="field" id="wrapAreaMgr" style="display:none">
+              <label for="fAreaMgr">Area Manager <span class="req">*</span></label>
+              <select id="fAreaMgr">
+                <option value="">-- Pilih Area Manager --</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fTerritoryMgr">Territory Manager <span class="req">*</span></label>
+              <select id="fTerritoryMgr" required>
+                <option value="">-- Pilih Territory Manager --</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fOutlet">Outlet <span class="req" id="reqOutlet">*</span></label>
+              <input type="text" id="fOutlet" required placeholder="Contoh: Geprekinaja Sidoarjo..." />
+            </div>
+
+            <div class="field">
+              <label for="fTanggal"><span id="lblTanggal">Tanggal Training / Validasi</span> <span class="req">*</span></label>
+              <input type="date" id="fTanggal" required />
+            </div>
+
+            <div class="field">
+              <label>Validasi ke- <span class="req">*</span></label>
+              <div class="val-pills">
+                <label class="val-pill"><input type="radio" name="validasiKe" value="1" checked required /><span>Ke-1</span></label>
+                <label class="val-pill"><input type="radio" name="validasiKe" value="2" /><span>Ke-2</span></label>
+                <label class="val-pill"><input type="radio" name="validasiKe" value="3" /><span>Ke-3</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAFTAR PERTANYAAN DINAMIS -->
+        <div class="card">
+          <h2 class="card-title" id="qSectionTitle">📝 Daftar Uji Kompetensi</h2>
+          <p class="card-sub" id="qSectionSub">Pilih nilai 1 sampai 5 sesuai demonstrasi aktual kandidat di lapangan.</p>
+
+          <!-- Muncul khusus pada modul Sambal, Gangnam & Timun -->
+          <div class="region-toggle-bar" id="nonJatimBar" style="display:none">
+            <div>
+              <b>🥒 Pengaturan Area Timun (Nomor 12 &amp; 13):</b>
+              <div>Pertanyaan kupas &amp; potong timun bersifat khusus untuk outlet <b>Area Non-JATIM</b>.</div>
+            </div>
+            <label class="switch-wrap">
+              <input type="checkbox" id="chkNonJatim" />
+              <span>Aktifkan Soal Non-JATIM</span>
+            </label>
+          </div>
+
+          <div id="questionsContainer"></div>
+
+          <div class="field" style="margin-top:16px">
+            <label for="fCatatan">Catatan Observasi / Feedback Validator (Opsional)</label>
+            <textarea id="fCatatan" rows="3" placeholder="Tuliskan temuan praktik, poin yang perlu re-training, atau apresiasi..."></textarea>
+          </div>
