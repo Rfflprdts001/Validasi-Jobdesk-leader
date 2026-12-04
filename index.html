@@ -340,6 +340,11 @@ input:focus, select:focus, textarea:focus {
   border-radius: 99px; background: var(--accent-soft); color: var(--accent);
   margin-left: 6px; vertical-align: middle;
 }
+.q-pt-tag {
+  display: inline-block; font-size: 0.69rem; font-weight: 800; padding: 2px 8px;
+  border-radius: 99px; background: #eef2ff; color: #3730a3;
+  margin-left: 6px; vertical-align: middle;
+}
 
 .scale-group {
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding-left: 44px;
@@ -565,7 +570,7 @@ tbody tr:hover { background: #fff6ec; }
       <header class="hero" id="heroBanner" data-emoji="🍗">
         <div class="hero-tag" id="heroTag">MODUL 1 DARI 6 • VALIDASI LEADER</div>
         <h1 id="heroTitle">Validasi SOP Ayam Leader</h1>
-        <p id="heroDesc">Pengujian kompetensi standar pemotongan, thawing, kontrol suhu minyak 150°C, breading, hingga penggorengan dan display produk.</p>
+        <p id="heroDesc">Pengujian kompetensi standar potongan ayam, thawing, suhu minyak 150°C, breading, penggorengan, hingga display produk.</p>
         <div class="hero-pills">
           <span class="hero-pill" id="heroQCount">📋 10 Indikator Praktik</span>
           <span class="hero-pill">⭐ Skala Level 1 – 5</span>
@@ -776,19 +781,47 @@ tbody tr:hover { background: #fff6ec; }
   const STORAGE_IDENTITY = "geprekin_validasi_identity_v1";
 
   const TERRITORY_MANAGERS = [
-    "TM Jatim 1 - Surabaya & Sidoarjo",
-    "TM Jatim 2 - Malang & Pasuruan",
-    "TM Jawa Tengah & DIY",
-    "TM Jawa Barat",
-    "TM Jabodetabek",
-    "TM Luar Jawa"
+    "Achmad Zubair Abdul Qudus",
+    "Amir Hamzah",
+    "Andri Wijaya",
+    "Angga Wanda Nugraha",
+    "Anggi Yunus Ramadhan",
+    "Arsyad Bahtiar",
+    "Dimas Wahyu Riskiawan",
+    "Erick Susmitha Rosyidina",
+    "Hiace Merciana",
+    "Indra Saefudin",
+    "Ineke Inggrit Mawardi",
+    "M. Fuad Alkharis",
+    "Nur Jannah",
+    "Rahmad Pratama Hambali",
+    "Rahmadlanur Masyur Sufyan",
+    "Rheina Safitri",
+    "Riska Luvitasari",
+    "Rynaldi Bagus Wicaksono",
+    "Tedi Febriyanto",
+    "Vikry Andika Yuda Putra"
   ];
 
   const AREA_MANAGERS = [
-    "AM Area 1",
-    "AM Area 2",
-    "AM Area 3",
-    "AM Area 4"
+    "Achmad Zubair Abdul Qudus",
+    "Amir Hamzah",
+    "Andri Wijaya",
+    "Erick Susmitha Rosyidina",
+    "Indra Saefudin",
+    "Riska Luvitasari",
+    "Tedi Febriyanto",
+    "Hiace Merciana",
+    "Rahmad Pratama Hambali",
+    "Nur Jannah",
+    "Ineke Inggrit Mawardi",
+    "Rheina Safitri",
+    "Rynaldi Bagus Wicaksono",
+    "Dimas Wahyu Riskiawan",
+    "M. Fuad Alkharis",
+    "Angga Wisnu Nugraha",
+    "Anggi Yunus Ramadhan",
+    "Rahmadlanur Masyur Sufyan"
   ];
 
   const SCALE_LABELS = {
@@ -804,143 +837,158 @@ tbody tr:hover { background: #fff6ec; }
       id: "ayam",
       code: "MODUL 1 DARI 6",
       shortTitle: "SOP Ayam",
-      sub: "Pemotongan, thawing & goreng",
+      sub: "Potongan, thawing, 150°C & goreng",
       title: "Validasi SOP Ayam Leader",
-      desc: "Pengujian kompetensi standar pemotongan, thawing, kontrol suhu minyak 150°C, breading, hingga penggorengan dan display produk.",
+      desc: "Pengujian kompetensi jenis potongan ayam, prosedur thawing, suhu minyak maksimal 150°C, breading 1 & 2, hingga penggorengan dan display.",
       emoji: "🍗",
       color1: "#f26a12",
       color2: "#d6243f",
       showAreaMgr: false,
       hasNonJatim: false,
       questions: [
-        "Kesiapan area kerja, alat, dan bahan sebelum proses pemotongan & thawing dimulai.",
-        "Ketepatan prosedur thawing ayam sesuai standar suhu dan waktu aman.",
-        "Ketepatan pemotongan ayam sesuai gramasi/standar potongan outlet.",
-        "Pengecekan dan kontrol suhu minyak penggorengan (standar ±150°C).",
-        "Teknik breading (penepungan) ayam agar krispi merata dan tidak menggumpal.",
-        "Pengaturan waktu dan teknik penggorengan hingga matang sempurna.",
-        "Penirisan minyak dan penanganan ayam matang secara higienis.",
-        "Penataan dan rotasi (FIFO) ayam di warmer/display produk.",
-        "Kebersihan area fryer, meja prep, dan peralatan setelah pemakaian.",
-        "Kemampuan mengarahkan kru saat proses produksi jam ramai."
+        { text: "1. Jelaskan ada berapa Jenis Potongan Ayam yang dipakai oleh Geprekinaja? Jika ditemukan potongan ayam tidak sesuai gramasi apa yang harus dilakukan?", pts: 10 },
+        { text: "2. Demonstrasikan Prosedur Thawing yang benar?", pts: 10 },
+        { text: "3. Peralatan apa saja yang harus dicek sebelum melakukan penggorengan ayam?", pts: 10 },
+        { text: "4. Demonstrasikan proses penyaringan minyak", pts: 10 },
+        { text: "5. Demonstrasikan cara menghidupkan Kompor Penggorengan Ayam dan cara mengatur suhu minyak agar tidak melebihi 150 C", pts: 10 },
+        { text: "6. Demonstrasikan cara treatment Paha atas dan Dada Fillet (Mentok)", pts: 10 },
+        { text: "7. Demonstrasikan Cara Breading ayam tahap pertama yang benar", pts: 10 },
+        { text: "8. Demonstrasikan cara proses perendapan dan tanyakan berapa jam air di ganti", pts: 10 },
+        { text: "9. Demonstrasikan Cara breader ayam yang ke 2 dan jelaskan berapa kg tepung baru di tambahkan", pts: 10 },
+        { text: "10. Demonstrasikan proses penggorengan sampai proses display, berapa lama penggorengan dan menit ke berapa di balik", pts: 10 }
       ]
     },
     {
       id: "sambal",
       code: "MODUL 2 DARI 6",
       shortTitle: "Sambal & Timun",
-      sub: "Racikan sambal, gangnam & timun",
-      title: "Validasi SOP Sambal, Gangnam & Timun",
-      desc: "Standar pengolahan bahan sambal, saus gangnam, kebersihan alat, serta persiapan timun.",
+      sub: "Sambal geprek, gangnam & timun",
+      title: "Validasi SOP Sambal, Gangnam & Timun Leader",
+      desc: "Pengujian persiapan alat, thawing, pemasakan & penyajian sambal geprek serta saus gangnam, handling closing, dan persiapan timun.",
       emoji: "🌶️",
       color1: "#dc2626",
       color2: "#991b1b",
       showAreaMgr: false,
       hasNonJatim: true,
       questions: [
-        "Sortasi dan pencucian bahan baku sambal sebelum diolah.",
-        "Ketepatan takaran bahan dan tingkat kepedasan sesuai resep standar.",
-        "Teknik pengulekan/pengolahan tekstur sambal yang konsisten.",
-        "Kebersihan cobek/wadah saji dan area station sambal.",
-        "Penyimpanan sambal siap saji agar tetap segar dan higienis.",
-        "Ketepatan pengolahan dan kekentalan saus Gangnam sesuai standar.",
-        "Penerapan FIFO pada stok bahan sambal dan saus.",
-        "Kecepatan dan kerapihan plating sambal/saus saat order masuk.",
-        "Pengendalian waste/sisa bahan di akhir shift.",
-        "Pengawasan kepatuhan kru pada standar kebersihan tangan & alat.",
-        "Ketepatan penanganan stok dan kualitas bahan segar.",
-        "Pencucian dan pengupasan timun sesuai standar outlet (Area Non-JATIM).",
-        "Pemotongan timun sesuai ukuran/ketebalan standar penyajian (Area Non-JATIM)."
+        { text: "1. Peralatan yang perlu dicek dan disiapkan sebelum memasak sambal" },
+        { text: "2. Demonstrasikan cara thawing sambal" },
+        { text: "3. Demonstrasikan Cara pemasakan sambal geprek dan penyajiannya" },
+        { text: "4. Jelaskan penanganan sambel geprek sisa closing" },
+        { text: "5. Demonstrasikan proses pemasakan sauce gangnam" },
+        { text: "6. Demonstrasikan proses packing sauce gangnam dan berapa berat per packing" },
+        { text: "7. Demonstrasikan cara penyajian paket gangnam" },
+        { text: "8. Demonstrasikan cara penyajian sauce gangnam pembelian ayam alacarte" },
+        { text: "9. Demonstrasikan bagaimana cara thawing sauce gangnam" },
+        { text: "10. Demonstrasikan bagaimana Anda memasak saos gangnam" },
+        { text: "11. Bagaimana Handling Sisa Saus Gangnam Saat Closing Shift 2" },
+        { text: "12. Demonstrasikan bagaimana cara mengupas timun (khusus area non JATIM)", nonJatim: true },
+        { text: "13. Demonstrasikan cara memotong timun (khusus area non JATIM)", nonJatim: true }
       ]
     },
     {
       id: "nasi",
       code: "MODUL 3 DARI 6",
       shortTitle: "SOP Nasi",
-      sub: "Takaran beras, air & warmer",
+      sub: "Getra & Miyako, air, wrapping & sisa",
       title: "Validasi SOP Nasi Leader",
-      desc: "Pengujian ketepatan pencucian beras, rasio air, pemasakan, dan kualitas nasi di warmer.",
+      desc: "Pengujian penimbangan beras, pencucian, takaran air per kg & bowl Getra/Miyako, pengadukan, wrapping, display, dan sisa nasi.",
       emoji: "🍚",
       color1: "#d97706",
       color2: "#b45309",
       showAreaMgr: true,
       hasNonJatim: false,
       questions: [
-        "Penakaran beras sesuai standar batch masak outlet.",
-        "Pencucian beras dilakukan dengan benar tanpa merusak butiran.",
-        "Ketepatan takaran air sesuai jenis/kondisi beras.",
-        "Pengaturan waktu pemasakan dan resting nasi sebelum diaduk.",
-        "Teknik pengadukan nasi agar pulen dan tidak hancur.",
-        "Kontrol suhu dan kelembaban warmer agar nasi tidak kering/berkerak.",
-        "Penerapan FIFO dan manajemen stok nasi saat peak hour.",
-        "Kebersihan rice cooker, warmer, dan centong nasi."
+        { text: "1. Demonstrasikan proses penimbangan beras, berapa kilo minimal masak dan maksimal masak rice cooker Getra dan Miyako?" },
+        { text: "2. Demonstrasikan proses pencucian beras dan penyaringan pencucian beras" },
+        { text: "3. Demonstrasikan proses pemasakan nasi sampai pemberian Air, berapa liter air yang di butuhkan untuk 1 kg beras" },
+        { text: "4. Demonstrasikan cara menghidupkan rice cooker" },
+        { text: "5. Demonstrasikan cara mengaduk nasi" },
+        { text: "6. Berapa liter air yang dipakai untuk sekali masak pada bowl getra dan miyako" },
+        { text: "7. Demonstrasikan proses wrapping nasi, berapa berat nasi per porsi, dan berapa gram beras tiap porsi nasi" },
+        { text: "8. Apa yang harus dilakukan terhadap nasi sisa penjualan kemarin malam?" },
+        { text: "9. Demonstrasikan cara display nasi atau penyimpanan nasi yang sudah di bungkus" },
+        { text: "10. Demonstrasikan perilaku Clean As You Go saat memasak nasi dan setelah wrapping" }
       ]
     },
     {
-      id: "minuman",
+      id: "kasir",
       code: "MODUL 4 DARI 6",
-      shortTitle: "SOP Minuman",
-      sub: "Takaran es, sirup & kebersihan",
-      title: "Validasi SOP Minuman Leader",
-      desc: "Standar pembuatan minuman dingin/panas, takaran bahan, kebersihan dispenser/blender, dan penyajian.",
-      emoji: "🧋",
-      color1: "#0284c7",
-      color2: "#0369a1",
-      showAreaMgr: false,
-      hasNonJatim: false,
-      questions: [
-        "Kesiapan es batu, bahan baku minuman, dan gelas/cup sebelum buka.",
-        "Ketepatan takaran sirup/bubuk/gula sesuai standar resep.",
-        "Ketepatan takaran es batu dan air/susu sesuai porsi.",
-        "Konsistensi rasa, warna, dan tampilan setiap minuman.",
-        "Kebersihan alat peracik, gelas ukur, dan area beverage station.",
-        "Kecepatan dan ketepatan penyajian pesanan minuman.",
-        "Pengawasan kebersihan dan keamanan stok bahan minuman."
-      ]
-    },
-    {
-      id: "service",
-      code: "MODUL 5 DARI 6",
-      shortTitle: "Service & Kasir",
-      sub: "Hospitality, order & transaksi",
-      title: "Validasi Service & Kasir Leader",
-      desc: "Penilaian standar sambutan pelanggan, akurasi pencatatan pesanan, kecepatan layanan, dan ketertiban kasir.",
+      shortTitle: "Six Step Kasir",
+      sub: "Greeting, upselling, QRIS & plating",
+      title: "Validasi Six Step Kasir Leader",
+      desc: "Roleplay standar pelayanan kasir mulai dari sapaan, upselling, pengulangan pesanan, pembayaran tunai/QRIS, hingga penyajian paket.",
       emoji: "🛎️",
       color1: "#16a34a",
       color2: "#15803d",
       showAreaMgr: false,
       hasNonJatim: false,
       questions: [
-        "Sambutan ramah, kontak mata, dan sikap sigap saat tamu datang.",
-        "Ketepatan menginformasikan menu, promo, dan ketersediaan produk.",
-        "Ketelitian input pesanan (level pedas, tambahan, tipe order dine-in/takeaway/delivery).",
-        "Ketertiban transaksi pembayaran dan kesesuaian uang/struk.",
-        "Pengelolaan antrean dan komunikasi antar-tim saat ramai.",
-        "Penanganan komplain atau kendala pelanggan dengan sopan dan solutif.",
-        "Kerapihan area kasir, meja makan, dan kenyamanan ruang tunggu.",
-        "Penutupan shift/rekap kasir sesuai prosedur outlet."
+        { text: "1. Demonstrasikan bagaimana Anda menyapa customer yang datang", pts: 10 },
+        { text: "2. Demonstrasikan cara Anda menawarkan produk promo dan upselling saat customer memesan 1 paket geprek hemat + extra nasi + extra sambal.", pts: 10 },
+        { text: "3. Demonstrasikan cara mengulangi pesanan jika customer membeli : 1 paket geprek hemat, 2 paket geprek jumbo", pts: 10 },
+        { text: "4. Demonstrasikan proses menerima pembayaran tunai senilai Rp45.000 dari customer. dan pembayaran Qris", pts: 10 },
+        { text: "5. Tunjukkan cara Anda memberikan pesanan 2 ayam + 1 nasi kepada customer.", pts: 10 },
+        { text: "6. Lakukan Role play step Kasir mulai dari greeting hingga penutupan untuk customer yang memesan 1 paket lengkap.", pts: 10 },
+        { text: "7. Demonstrasikan cara penyajian paket geprek ?", pts: 10 },
+        { text: "8. Demonstrasikan cara penyajian paket Gangnam", pts: 10 },
+        { text: "9. Demonstrasikan cara penyajian ayam geprek alacarte", pts: 10 },
+        { text: "10. Demonstrasikan cara penyajian Ayam alacarte extra sauce gangnam", pts: 10 }
       ]
     },
     {
-      id: "leadership",
+      id: "administrasi",
+      code: "MODUL 5 DARI 6",
+      shortTitle: "Adm Harian",
+      sub: "DSC online, sales, logbook, DCR & kasir",
+      title: "Validasi Administrasi Harian Leader",
+      desc: "Pengujian inventory, waste, dan setoran sales di DSC online, opening/closing, laporan sales harian, logbook, DCR, serta kebersihan outlet.",
+      emoji: "📋",
+      color1: "#0284c7",
+      color2: "#0369a1",
+      showAreaMgr: false,
+      hasNonJatim: false,
+      questions: [
+        { text: "1. Demonstrasikan pengisian inventory di DSC online" },
+        { text: "2. Bagaimana kah seharusnya opening closing - dan update di outlet" },
+        { text: "3. Demonstrasikan Cara Mengerjakan Submit Laporan Sales Harian" },
+        { text: "4. Demonstrasikan Cara Pengisian Waste di DSC online" },
+        { text: "5. Demonstrasikan Cara Pengisian Logbook" },
+        { text: "6. Apa yang harus dilakukan ketika ada barang diatas rombong dan sapu didepan outlet?" },
+        { text: "7. Kapan kah waktu untuk mencuci tempat thawingan" },
+        { text: "8. Darimana kah sumber uang pembelian gas Ipg (Pengeluaran)" },
+        { text: "9. Ketika Update display apakah yang harus diperhatikan" },
+        { text: "10. Demonstrasikan Cara Buka dan Tutup Kasir" },
+        { text: "11. Demonstrasikan cara melihat DCR (Daily Check Report) sudah di lengkapi atau belum" },
+        { text: "12. Demonstrasikan pengisian setoran sales di DSC online" }
+      ]
+    },
+    {
+      id: "jobdesk",
       code: "MODUL 6 DARI 6",
-      shortTitle: "Leadership & KPI",
-      sub: "Briefing, coaching & target outlet",
-      title: "Validasi Leadership & KPI Leader",
-      desc: "Evaluasi kepemimpinan harian leader: briefing shift, pembagian tugas, coaching kru, dan pencapaian target outlet.",
+      shortTitle: "Jobdesk Leader",
+      sub: "Jari Manis, absensi, ESB, growth & usage",
+      title: "Validasi Jobdesk Leader",
+      desc: "Pengujian prosedur Jari Manis, revisi absensi, lembur, jadwal mingguan, pemesanan bahan baku, DSC, komplain, ESB, growth sales, dan usage.",
       emoji: "🏆",
       color1: "#7c3aed",
       color2: "#5b21b6",
       showAreaMgr: false,
       hasNonJatim: false,
       questions: [
-        "Pelaksanaan briefing pembukaan/pergantian shift yang jelas dan terarah.",
-        "Pembagian jobdesk kru yang adil dan sesuai kapasitas tim.",
-        "Kemampuan memantau ritme kerja dan mengatasi bottleneck di lapangan.",
-        "Pemberian feedback/coaching yang membangun kepada kru.",
-        "Keteladanan dalam kedisiplinan waktu, grooming, dan kepatuhan SOP.",
-        "Pemahaman terhadap target penjualan, food cost, dan waste outlet.",
-        "Komunikasi efektif dengan sesama leader, validator, dan manajemen."
+        { text: "1. Apakah Anda sudah memahami prosedur pengajuan akun Jari Manis?", pts: 10 },
+        { text: "2. Bagaimana alur resmi untuk melakukan revisi absensi Leader?", pts: 10 },
+        { text: "3. Jelaskan langkah-langkah dalam proses pengajuan lembur Leader", pts: 10 },
+        { text: "4. Bagaimana cara menyusun jadwal mingguan Leader agar sesuai dengan kebutuhan operasional?", pts: 10 },
+        { text: "5. Apa saja tahapan dalam prosedur pemesanan ayam dan bahan baku lainnya?", pts: 10 },
+        { text: "6. Jelaskan bagaimana proses pengecekan dan pencatatan inventory harian dilakukan di DSC online", pts: 10 },
+        { text: "7. Apa yang harus dilakukan saat menerima komplain dari pelanggan?", pts: 10 },
+        { text: "8. Bagaiman cara penyetoran rekening karyawan?", pts: 10 },
+        { text: "9. Apa tujuan pengecekan DSC online harian dan bagaimana prosesnya dilakukan?", pts: 10 },
+        { text: "10. Apa saja yang harus dilakukan ketika datang ke outlet?", pts: 10 },
+        { text: "11. Demostrasikan cara melihat history sales di back office ESB", pts: 10 },
+        { text: "12. Demonstrasikan cara meghitung growth sales menggunakan data sales di outlet anda", pts: 5 },
+        { text: "13. Demonstrasikan cara menghitung usage minyak dan LPG, dan apa yg harus di lakukan jika di temukan hasilnya melebihi target threeshold", pts: 5 }
       ]
     }
   ];
@@ -1042,10 +1090,8 @@ tbody tr:hover { background: #fff6ec; }
   function getActiveQuestionIndices(mod) {
     const nonJatimActive = $("chkNonJatim").checked;
     const indices = [];
-    mod.questions.forEach((_, idx) => {
-      if (mod.hasNonJatim && (idx === 11 || idx === 12) && !nonJatimActive) {
-        return;
-      }
+    mod.questions.forEach((q, idx) => {
+      if (q.nonJatim && !nonJatimActive) return;
       indices.push(idx);
     });
     return indices;
@@ -1097,8 +1143,10 @@ tbody tr:hover { background: #fff6ec; }
     const ansMap = answersByMod[mod.id] || {};
     container.innerHTML = "";
 
-    mod.questions.forEach((qText, idx) => {
-      const isNonJatimQ = mod.hasNonJatim && (idx === 11 || idx === 12);
+    mod.questions.forEach((qObj, idx) => {
+      const qText = typeof qObj === "string" ? qObj : qObj.text;
+      const pts = typeof qObj === "object" && qObj.pts ? qObj.pts : null;
+      const isNonJatimQ = Boolean(qObj.nonJatim);
       const isDisabled = isNonJatimQ && !nonJatimActive;
       const currentVal = !isDisabled ? ansMap[idx] : undefined;
 
@@ -1110,6 +1158,9 @@ tbody tr:hover { background: #fff6ec; }
 
       const metaTag = isNonJatimQ
         ? `<span class="q-meta-tag">NON-JATIM</span>`
+        : "";
+      const ptTag = pts
+        ? `<span class="q-pt-tag">${pts} poin</span>`
         : "";
 
       let scaleHtml = "";
@@ -1130,7 +1181,7 @@ tbody tr:hover { background: #fff6ec; }
       card.innerHTML = `
         <div class="q-top">
           <div class="q-num">${idx + 1}</div>
-          <div class="q-title">${qText}${metaTag}</div>
+          <div class="q-title">${escapeHtml(qText)}${metaTag}${ptTag}</div>
         </div>
         <div class="scale-group">${scaleHtml}</div>
       `;
@@ -1298,7 +1349,7 @@ tbody tr:hover { background: #fff6ec; }
       `Modul      : ${record.moduleTitle}`,
       `Kandidat   : ${record.candidateName} (${record.candidateEmail})`,
       `Validator  : ${record.buddy} (${record.validatorEmail})`,
-      `Outlet     : ${record.outlet} | ${record.territoryMgr}`,
+      `Outlet     : ${record.outlet} | TM: ${record.territoryMgr}` + (mod.showAreaMgr ? ` | AM: ${record.areaMgr}` : ""),
       `Tanggal    : ${record.tanggal} | Validasi Ke-${record.validasiKe}`,
       `Hasil      : Level ${lvl.level} (${lvl.name}) — ${passed ? "LULUS" : "RE-TRAINING"}`,
       record.catatan ? `Catatan    : ${record.catatan}` : null
