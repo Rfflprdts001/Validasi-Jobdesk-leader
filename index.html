@@ -372,8 +372,9 @@ input:focus, select:focus, textarea:focus {
   font-weight: 800; font-size: 0.9rem; cursor: pointer; display: inline-flex;
   align-items: center; gap: 8px; transition: all 0.18s ease;
 }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: scale(0.97); }
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.65; cursor: not-allowed; }
 .btn-primary {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #fff; box-shadow: 0 8px 20px var(--accent-soft);
@@ -409,6 +410,15 @@ input:focus, select:focus, textarea:focus {
 .pass-pill { padding: 7px 14px; border-radius: 99px; font-weight: 800; font-size: 0.82rem; }
 .pass-pill.ok { background: #22c55e; color: #052e16; }
 .pass-pill.re { background: #f97316; color: #fff; }
+
+.sync-status {
+  margin-bottom: 14px; padding: 10px 14px; border-radius: 13px;
+  font-size: 0.83rem; font-weight: 700; border: 1px solid var(--line);
+  background: #fffaf4; color: var(--ink);
+}
+.sync-status.syncing { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+.sync-status.synced { background: #f0fdf4; border-color: #86efac; color: #166534; }
+.sync-status.error { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
 
 .res-metrics {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -570,11 +580,11 @@ tbody tr:hover { background: #fff6ec; }
       <header class="hero" id="heroBanner" data-emoji="🍗">
         <div class="hero-tag" id="heroTag">MODUL 1 DARI 6 • VALIDASI LEADER</div>
         <h1 id="heroTitle">Validasi SOP Ayam Leader</h1>
-        <p id="heroDesc">Pengujian kompetensi standar potongan ayam, thawing, suhu minyak 150°C, breading, penggorengan, hingga display produk.</p>
+        <p id="heroDesc">Pengujian kompetensi jenis potongan ayam, prosedur thawing, suhu minyak maksimal 150°C, breading 1 &amp; 2, hingga penggorengan dan display.</p>
         <div class="hero-pills">
           <span class="hero-pill" id="heroQCount">📋 10 Indikator Praktik</span>
           <span class="hero-pill">⭐ Skala Level 1 – 5</span>
-          <span class="hero-pill">⚡ Identitas Tersinkron Otomatis</span>
+          <span class="hero-pill">⚡ Tersinkron ke Sheet</span>
         </div>
       </header>
 
@@ -693,7 +703,7 @@ tbody tr:hover { background: #fff6ec; }
           </div>
 
           <div class="btn-row">
-            <button type="submit" class="btn btn-primary" id="btnSubmit">✅ Simpan &amp; Hitung Skor</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmit">✅ Simpan &amp; Kirim ke Sheet</button>
             <button type="button" class="btn btn-soft" id="btnResetScores">🧹 Reset Nilai Modul</button>
           </div>
         </div>
@@ -710,6 +720,8 @@ tbody tr:hover { background: #fff6ec; }
           </div>
           <span class="pass-pill ok" id="resPassBadge">LULUS VALIDASI</span>
         </div>
+
+        <div class="sync-status" id="syncStatusBox">⏳ Status pengiriman Sheet...</div>
 
         <div class="res-metrics">
           <div class="metric-card"><span>Total Skor</span><b id="resTotal">0</b></div>
@@ -777,6 +789,7 @@ tbody tr:hover { background: #fff6ec; }
 
 <script>
 (function () {
+  const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyzXW-VK5jQZ6l3A8ac2yfHSo-2AssRw4nZwmfGDztD0ZrECQUspVDdIzHGWEy8RMWv/exec";
   const STORAGE_RECORDS = "geprekin_validasi_records_v1";
   const STORAGE_IDENTITY = "geprekin_validasi_identity_v1";
 
@@ -950,13 +963,13 @@ tbody tr:hover { background: #fff6ec; }
       hasNonJatim: false,
       questions: [
         { text: "1. Demonstrasikan pengisian inventory di DSC online" },
-        { text: "2. Bagaimana kah seharusnya opening closing - dan update di outlet" },
+        { text: "2. Bagaimanakah seharusnya opening closing - dan update di outlet" },
         { text: "3. Demonstrasikan Cara Mengerjakan Submit Laporan Sales Harian" },
         { text: "4. Demonstrasikan Cara Pengisian Waste di DSC online" },
         { text: "5. Demonstrasikan Cara Pengisian Logbook" },
         { text: "6. Apa yang harus dilakukan ketika ada barang diatas rombong dan sapu didepan outlet?" },
-        { text: "7. Kapan kah waktu untuk mencuci tempat thawingan" },
-        { text: "8. Darimana kah sumber uang pembelian gas Ipg (Pengeluaran)" },
+        { text: "7. Kapankah waktu untuk mencuci tempat thawingan" },
+        { text: "8. Darimanakah sumber uang pembelian gas LPG (Pengeluaran)" },
         { text: "9. Ketika Update display apakah yang harus diperhatikan" },
         { text: "10. Demonstrasikan Cara Buka dan Tutup Kasir" },
         { text: "11. Demonstrasikan cara melihat DCR (Daily Check Report) sudah di lengkapi atau belum" },
@@ -1282,7 +1295,30 @@ tbody tr:hover { background: #fff6ec; }
     return { level: 1, name: "Pemula (Pasukan)", ico: "🛡️", color: "#dc2626" };
   }
 
-  function handleFormSubmit(e) {
+  function setSyncStatus(state, text) {
+    const box = $("syncStatusBox");
+    box.className = "sync-status " + state;
+    box.textContent = text;
+  }
+
+  async function sendToGoogleSheet(payload) {
+    if (!SHEET_WEB_APP_URL) return;
+    setSyncStatus("syncing", "⏳ Mengirim data validasi ke Google Sheet...");
+    try {
+      await fetch(SHEET_WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      setSyncStatus("synced", "✅ Data berhasil dikirim ke Google Sheet & tersimpan di riwayat lokal.");
+    } catch (err) {
+      console.error("Sheet sync error:", err);
+      setSyncStatus("error", "⚠️ Gagal mengirim ke Google Sheet (cek koneksi/izin Apps Script). Data tetap aman di riwayat lokal.");
+    }
+  }
+
+  async function handleFormSubmit(e) {
     e.preventDefault();
     saveIdentityToStorage();
 
@@ -1307,8 +1343,15 @@ tbody tr:hover { background: #fff6ec; }
     const valKeRadio = document.querySelector('input[name="validasiKe"]:checked');
     const valKe = valKeRadio ? valKeRadio.value : "1";
 
+    const detailScores = {};
+    mod.questions.forEach((_, idx) => {
+      const isDisabled = mod.hasNonJatim && (idx === 11 || idx === 12) && !$("chkNonJatim").checked;
+      detailScores[`q${idx + 1}`] = isDisabled ? "" : (ansMap[idx] ?? "");
+    });
+
     const record = {
       id: Date.now(),
+      submittedAt: new Date().toISOString(),
       tanggal: $("fTanggal").value,
       validatorEmail: $("fEmail").value.trim(),
       candidateEmail: $("fCandEmail").value.trim(),
@@ -1327,7 +1370,8 @@ tbody tr:hover { background: #fff6ec; }
       level: lvl.level,
       levelName: lvl.name,
       passed,
-      catatan: $("fCatatan").value.trim()
+      catatan: $("fCatatan").value.trim(),
+      scores: detailScores
     };
 
     const records = loadRecords();
@@ -1357,6 +1401,11 @@ tbody tr:hover { background: #fff6ec; }
 
     $("resultPanel").classList.add("show");
     $("resultPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    const btnSubmit = $("btnSubmit");
+    btnSubmit.disabled = true;
+    await sendToGoogleSheet(record);
+    btnSubmit.disabled = false;
   }
 
   function updateSavedCounters() {
