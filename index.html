@@ -111,7 +111,7 @@ pre{background:#fff7e8;border:2px solid var(--ink);border-radius:12px;padding:12
      <div><label class="f" for="fT">Territory Manager *</label><select id="fT" required></select></div>
      <div><label class="f" for="fO">Outlet *</label><input type="text" id="fO" required placeholder="Contoh: Geprekinaja Sidoarjo"></div>
      <div><label class="f" for="fD">Tanggal *</label><input type="date" id="fD" required></div>
-     <div><label class="f">Validasi ke- *</label><div class="vk"><label><input type="radio" name="vk" value="1" checked><span>Ke-1</span></label><label><input type="radio" name="vk" value="2"><span>Ke-2</span></label><label><input type="radio" name="vk" value="3"><span>Ke-3</span></label></div></div>
+     <div id="wVK"><label class="f">Validasi ke- *</label><div class="vk"><label><input type="radio" name="vk" value="1" checked><span>Ke-1</span></label><label><input type="radio" name="vk" value="2"><span>Ke-2</span></label><label><input type="radio" name="vk" value="3"><span>Ke-3</span></label></div></div>
     </div></div>
    <div class="card"><h2>📝 Uji Kompetensi</h2><p class="sub">Pilih nilai 1–5 sesuai demonstrasi aktual kandidat.</p>
     <div class="nj" id="njB"><div><b>🥒 Soal timun (12 &amp; 13)</b><br>Khusus outlet Non-JATIM.</div><label><input type="checkbox" id="nj"> Aktifkan</label></div>
@@ -196,20 +196,24 @@ function show(v){view=v;$("vF").classList.toggle("on",v==="F");$("vD").classList
 function pick(i){cur=i;const m=M[i];document.documentElement.style.setProperty("--a",m.c);
  $("hTag").textContent=`MODUL ${i+1} DARI ${M.length}`;$("hT").textContent=m.t;$("hD").textContent=m.d;$("hE").textContent=m.e;
  $("lE").textContent=m.ve||"Email Validator *";$("lB").textContent=m.vl||"Nama Leader Buddy's / Validator *";
+ $("wVK").style.display=m.id==="spv"?"none":"";
  $("njB").style.display=m.id==="sambal"?"flex":"none";fillTM(m);if($("fT").dataset.v&&!$("fT").value)$("fT").value=$("fT").dataset.v;
  $("res").classList.remove("show");show("F");qs()}
 
 /* ===== kirim ===== */
-async function send(rec){const b=$("sy");b.textContent="⏳ Mengirim ke Google Sheet...";
- try{await fetch(URL_SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)});b.textContent=`✅ Terkirim ke tab sheet khusus "${rec.moduleTitle}" & tersimpan lokal.`}
- catch(x){b.textContent="⚠️ Gagal kirim ke Sheet. Data aman di riwayat lokal."}}
+async function send(rec){const b=$("sy"),o={method:"POST",body:JSON.stringify(rec)};b.textContent="⏳ Mengirim ke Google Sheet...";
+ try{let j;
+  try{j=await(await fetch(URL_SHEET,o)).json()}
+  catch(_){await fetch(URL_SHEET,{...o,mode:"no-cors"});b.textContent="⚠️ Terkirim, tapi balasan server tidak bisa dibaca. Cek tab sheet; kalau kosong, deploy ulang Apps Script (versi baru).";return}
+  b.textContent=j&&j.ok?`✅ Masuk ke Google Sheet (${rec.moduleTitle}).`:"❌ Ditolak Apps Script: "+((j&&j.error)||"respons tidak dikenal")+" — pastikan sudah deploy versi baru."}
+ catch(x){b.textContent="⚠️ Gagal mengirim ke Google Sheet. Data tetap tersimpan lokal."}}
 
 $("fm").onsubmit=async ev=>{ev.preventDefault();saveId();
  const m=M[cur],a=act(m),mp=A[m.id],miss=a.filter(i=>!mp[i]);
  if(miss.length)return alert(`Masih ada ${miss.length} indikator belum dinilai (No: ${miss.map(x=>x+1).join(", ")})`);
  const tot=a.reduce((s,i)=>s+mp[i],0),avg=tot/a.length,max=a.length*5,lv=L(avg),ok=avg>=3,sc={};
  m.q.forEach((_,i)=>sc["q"+(i+1)]=a.includes(i)?mp[i]:"");
- const r={id:Date.now(),submittedAt:new Date().toISOString(),tanggal:$("fD").value,validatorEmail:$("fE").value.trim(),candidateEmail:$("fC").value.trim(),candidateName:$("fN").value.trim(),buddy:$("fB").value.trim(),territoryMgr:$("fT").value,outlet:$("fO").value.trim(),validasiKe:document.querySelector("[name=vk]:checked").value,moduleId:m.id,moduleTitle:m.t,total:tot,maxTotal:max,avg:+avg.toFixed(2),pct:Math.round(tot/max*100),level:lv[0],levelName:lv[1],status:ok?"LULUS":"RE-TRAINING",catatan:$("fK").value.trim(),scores:sc};
+ const r={id:Date.now(),submittedAt:new Date().toISOString(),tanggal:$("fD").value,validatorEmail:$("fE").value.trim(),candidateEmail:$("fC").value.trim(),candidateName:$("fN").value.trim(),buddy:$("fB").value.trim(),territoryMgr:$("fT").value,outlet:$("fO").value.trim(),validasiKe:m.id==="spv"?"-":document.querySelector("[name=vk]:checked").value,moduleId:m.id,moduleTitle:m.t,total:tot,maxTotal:max,avg:+avg.toFixed(2),pct:Math.round(tot/max*100),level:lv[0],levelName:lv[1],status:ok?"LULUS":"RE-TRAINING",catatan:$("fK").value.trim(),scores:sc};
  const k="gv_rec_"+m.id,l=J(k,[]);l.unshift(r);S(k,l);
  $("rT").textContent=`Level ${lv[0]} • ${lv[1]} ${lv[2]}`;$("rP").textContent=ok?"LULUS VALIDASI":"PERLU RE-TRAINING";$("rP").className="pill "+(ok?"ok":"re");
  $("rTo").textContent=`${tot}/${max}`;$("rA").textContent=avg.toFixed(2);$("rPc").textContent=r.pct+"%";
