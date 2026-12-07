@@ -80,6 +80,65 @@ pre{background:#fff7e8;border:2px solid var(--ink);border-radius:12px;padding:12
 @media(max-width:900px){aside{transform:translateX(-100%)}aside.on{transform:none}main{margin-left:0;padding:12px 12px 110px}.bar{left:0}#side{display:inline-block}}
 @media(max-width:560px){.sc{margin-left:0;gap:5px}.hero{flex-direction:column-reverse;align-items:flex-start}.em{font-size:3rem}.mets{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="glass-theme">
+:root{--ink:#1d1a16;--mut:#5f574b;--glass:rgba(255,255,255,.66);--edge:rgba(255,255,255,.75);--sh:0 1px 0 rgba(255,255,255,.9) inset,0 14px 34px -16px rgba(70,35,0,.35)}
+body{background:
+ radial-gradient(60vmax 45vmax at 8% -5%,color-mix(in srgb,var(--a) 38%,transparent),transparent 62%),
+ radial-gradient(50vmax 40vmax at 100% 20%,color-mix(in srgb,var(--a) 20%,#ffd9a8),transparent 60%),
+ radial-gradient(40vmax 35vmax at 30% 110%,#ffe8c7,transparent 60%),#fbf1e4;
+ background-attachment:fixed;transition:background .5s}
+.card,.res,.kpi,.met,.lvs div,.chip,.q,details.lv,.sync{
+ background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+ border:1px solid var(--edge);box-shadow:var(--sh);border-radius:20px;position:relative;overflow:hidden}
+.lvs div{border-top:4px solid var(--lc);border-radius:16px}
+.q{border-radius:18px;transition:background .25s,transform .2s}.q:hover{transform:translateY(-1px)}
+.q.ok{background:rgba(214,243,208,.72)}
+.sync{border-radius:14px}
+details.lv{padding:14px 16px}
+.card::before,.q::before,.kpi::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+ background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--a) 16%,transparent),transparent 70%)}
+.card:hover::before,.q:hover::before,.kpi:hover::before{opacity:1}
+.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--a) 82%,#1d1a16),color-mix(in srgb,var(--a) 92%,#fff));
+ border:1px solid rgba(255,255,255,.35);border-radius:26px;box-shadow:0 22px 44px -22px color-mix(in srgb,var(--a) 70%,#000),0 1px 0 rgba(255,255,255,.4) inset;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:320px;height:320px;right:-80px;top:-120px;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(2px)}
+.hero p{color:#fff;opacity:.95;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.tag{background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3)}
+.hero h1{font-size:2rem!important;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.nav>span:nth-child(2){font-size:.85rem;font-weight:700}
+@media(max-width:560px){.hero h1{font-size:1.55rem!important}}
+aside{background:rgba(28,25,21,.78);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border-right:1px solid rgba(255,255,255,.1)}
+.nav{border-left:0;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.07) inset;position:relative}
+.nav::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+.nav.on{background:color-mix(in srgb,var(--c) 88%,#000);box-shadow:0 8px 20px -8px var(--c)}
+.nav.on::before{background:#fff}
+.nav small{opacity:.8}
+.bar{background:rgba(28,25,21,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.12)}
+.tr i{background:linear-gradient(90deg,var(--a),color-mix(in srgb,var(--a) 60%,#fff));position:relative;overflow:hidden}
+.tr i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:sh 2.2s infinite}
+@keyframes sh{to{transform:translateX(100%)}}
+.btn{border:1px solid rgba(29,26,22,.18);background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:14px;box-shadow:0 6px 16px -8px rgba(60,30,0,.35);transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px -10px rgba(60,30,0,.4)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:0 3px 8px -4px rgba(60,30,0,.4)}
+.btn.p{background:color-mix(in srgb,var(--a) 92%,#000);color:#fff;border-color:transparent}
+input[type=text],input[type=email],input[type=date],select,textarea{background:rgba(255,255,255,.85);border:1px solid rgba(29,26,22,.22);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--a)}
+.vk span,.sc span{border:1px solid rgba(29,26,22,.2);background:rgba(255,255,255,.8)}
+.vk input:checked+span{background:var(--ink)}
+.sc span{border-radius:14px;transition:transform .2s cubic-bezier(.3,1.7,.5,1),background .15s,box-shadow .2s}
+.sc input:checked+span{background:color-mix(in srgb,var(--a) 92%,#000);transform:translateY(-3px) scale(1.05);box-shadow:0 10px 18px -8px var(--a)}
+.qn{border-radius:10px;background:color-mix(in srgb,var(--a) 92%,#000)}
+.rb{background:rgba(28,25,21,.88);border-radius:18px}
+.nj{background:rgba(255,236,190,.75);border:1px dashed rgba(29,26,22,.4);border-radius:16px}
+.tab{background:rgba(255,255,255,.7);border:1px solid rgba(29,26,22,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tab.on{background:color-mix(in srgb,var(--c) 90%,#000);box-shadow:0 8px 18px -8px var(--c)}
+th{color:#4d463b}td{border-bottom:1px solid rgba(29,26,22,.1)}
+pre{background:rgba(255,255,255,.7);border:1px solid rgba(29,26,22,.15);border-radius:14px}
+.q,.card,.kpi{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.q:nth-child(1){animation-delay:.02s}.q:nth-child(2){animation-delay:.06s}.q:nth-child(3){animation-delay:.10s}.q:nth-child(4){animation-delay:.14s}.q:nth-child(5){animation-delay:.18s}.q:nth-child(n+6){animation-delay:.22s}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.em{filter:drop-shadow(0 12px 14px rgba(0,0,0,.25))}
+@media(prefers-reduced-motion:reduce){.tr i::after{display:none}}
 </style></head><body>
 <aside id="aside">
  <div class="brand"><span id="bl"><b>🍗</b></span><div>VALIDASI LEADER<small>Geprekin Aja • Standar Outlet</small></div></div>
@@ -156,7 +215,7 @@ const M=[
 "Demonstrasikan pengisian inventory di DSC online","Bagaimana seharusnya opening closing dan update di outlet","Demonstrasikan Submit Laporan Sales Harian","Demonstrasikan Pengisian Waste di DSC online","Demonstrasikan Pengisian Logbook","Apa yang harus dilakukan ketika ada barang di atas rombong dan sapu di depan outlet?","Kapan waktu mencuci tempat thawingan","Dari mana sumber uang pembelian gas LPG (Pengeluaran)","Saat update display apa yang harus diperhatikan","Demonstrasikan Buka dan Tutup Kasir","Demonstrasikan melihat DCR sudah dilengkapi atau belum","Demonstrasikan pengisian setoran sales di DSC online"]},
 {id:"jobdesk",n:"Jobdesk Leader",s:"Jari Manis, absensi, ESB",e:"🏆",c:"#7c3aed",t:"Validasi Jobdesk Leader",d:"Jari Manis, revisi absensi, lembur, jadwal, pemesanan bahan, DSC, komplain, ESB, growth, usage.",q:[
 "Apakah Anda memahami prosedur pengajuan akun Jari Manis?","Bagaimana alur resmi revisi absensi Leader?","Jelaskan langkah pengajuan lembur Leader","Bagaimana menyusun jadwal mingguan Leader sesuai kebutuhan operasional?","Apa saja tahapan prosedur pemesanan ayam dan bahan baku lainnya?","Jelaskan pengecekan dan pencatatan inventory harian di DSC online","Apa yang dilakukan saat menerima komplain pelanggan?","Bagaimana cara penyetoran rekening karyawan?","Apa tujuan pengecekan DSC online harian dan bagaimana prosesnya?","Apa saja yang harus dilakukan ketika datang ke outlet?","Demonstrasikan melihat history sales di back office ESB","Demonstrasikan menghitung growth sales dengan data sales outlet Anda","Demonstrasikan menghitung usage minyak dan LPG, dan tindakan jika melebihi target threshold"]},
-{id:"spv",n:"Validasi oleh SPV",s:"15 indikator • 2 poin",e:"🧭",c:"#0f766e",t:"Form Validasi Leader oleh SPV",d:"Penilaian SPV/TM atas SOP, scheduling, ESB, usage, tugas closing, ordering, kepemimpinan tim, QCR, dan administrasi leader.",p:2,tm:TM_SPV,vl:"Nama Validator (SPV/TM) *",ve:"Email SPV *",q:[
+{id:"spv",n:"Validasi oleh SPV",s:"15 indikator • 2 poin",e:"🧭",c:"#0f766e",t:"Validasi Leader oleh SPV",d:"Penilaian SPV/TM atas SOP, scheduling, ESB, usage, tugas closing, ordering, kepemimpinan tim, QCR, dan administrasi leader.",p:2,tm:TM_SPV,vl:"Nama Validator (SPV/TM) *",ve:"Email SPV *",q:[
 "Jelaskan detail step by step SOP Ayam, Nasi, Saus gangnam, Sambal","Bagaimana alur membuat scheduling crew?","Demonstrasikan cara pengisian omset di ESB","Demonstrasikan cara menghitung usage minyak dan LPG, dan apa yang harus dilakukan jika hasilnya melebihi target threshold","Sebutkan tugas harian leader setelah tutup POS di akhir shift 2","Demonstrasikan cara menghitung growth sales menggunakan data sales di outlet Anda","Demonstrasikan cara melihat history sales di back office ESB","Apa tujuan pengecekan DSC online harian dan bagaimana prosesnya?","Jelaskan alur Ordering dan hal yang diperhatikan sebelum melakukan ordering","Tindakan apa yang Anda lakukan jika tim ada yang bertengkar dalam satu tim","Bagaimana cara Anda menaikkan omset harian outlet","Hal apa saja yang disiapkan dalam QCR?","Apa saja yang harus dilakukan ketika datang ke outlet?","Apa yang harus dilakukan saat menerima komplain dari pelanggan?","Administrasi Leader terdiri dari apa saja, sebutkan dan jelaskan"]}];
 const $=i=>document.getElementById(i),A={};M.forEach(m=>A[m.id]={});
 let cur=0,view="F";
@@ -259,4 +318,7 @@ document.querySelectorAll("[name=vk]").forEach(r=>r.onchange=saveId);
 if(LOGO)$("bl").innerHTML=`<img src="${LOGO}" alt="">`;
 loadId();if(innerWidth<=900)$("aside").classList.remove("on");pick(0);
 })();
+/* sorotan kaca mengikuti kursor */
+document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest(".card,.q,.kpi");if(!t)return;
+ const r=t.getBoundingClientRect();t.style.setProperty("--mx",e.clientX-r.left+"px");t.style.setProperty("--my",e.clientY-r.top+"px")},{passive:true});
 </script></body></html>
