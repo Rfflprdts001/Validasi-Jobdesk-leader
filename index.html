@@ -426,14 +426,14 @@ aside>.nav{min-height:max-content}
  </section>
 
  <section class="sec" id="vA">
-  <header class="hero enter" id="heroA"><div><span class="tag">Akses Admin</span><h1>Panel Admin</h1><p>Kelola daftar Territory Manager dan tambah soal validasi baru langsung dari web ke Google Sheet.</p><div class="hpills"><span class="hpill">👥 Kelola TM</span><span class="hpill">📝 Kelola Soal</span><span class="hpill">☁️ Sinkron Live</span></div></div><div class="hlogo" role="img" aria-label="Logo Geprekin Aja"></div></header>
+  <header class="hero enter" id="heroA"><div><span class="tag">Akses Admin</span><h1>Panel Admin</h1><p>Kelola daftar Territory Manager dan tambah soal validasi.</p><div class="hpills"><span class="hpill">👥 Kelola TM</span><span class="hpill">📝 Kelola Soal</span><span class="hpill">☁️ Sinkron Live</span></div></div><div class="hlogo" role="img" aria-label="Logo Geprekin Aja"></div></header>
 
   <div class="card adm-login" id="admLogin">
-   <div class="card-head"><div><h2>Login Admin</h2><p class="sub">Verifikasi dilakukan melalui Google Apps Script.</p></div><span class="cbadge">🔐 Terproteksi</span></div>
+   <div class="card-head"><div><h2>Login Admin</h2><p class="sub">Verifikasi.</p></div><span class="cbadge">🔐 Terproteksi</span></div>
    <form id="admLoginForm">
     <div style="display:grid;gap:14px">
-     <div><label class="f" for="admUser">Username Admin</label><input type="text" id="admUser" required autocomplete="username" placeholder="Masukkan username admin"></div>
-     <div><label class="f" for="admPass">Password Admin</label><div class="pw-wrap"><input type="password" id="admPass" required autocomplete="current-password" placeholder="Masukkan password admin"><button type="button" class="pw-eye" id="admEye" aria-label="Tampilkan password">👁️</button></div></div>
+     <div><label class="f" for="admUser">Username </label><input type="text" id="admUser" required autocomplete="username" placeholder="Masukkan username admin"></div>
+     <div><label class="f" for="admPass">Password </label><div class="pw-wrap"><input type="password" id="admPass" required autocomplete="current-password" placeholder="Masukkan password admin"><button type="button" class="pw-eye" id="admEye" aria-label="Tampilkan password">👁️</button></div></div>
     </div>
     <div class="err" id="admErr" role="alert"></div>
     <div class="row"><button class="btn p" id="admGo" type="submit">Masuk sebagai Admin</button></div>
@@ -478,7 +478,7 @@ aside>.nav{min-height:max-content}
     <div class="card-head"><div><h2>Bank Soal per Materi</h2><p class="sub">Tambah soal baru, ubah urutan, edit teks, atau hapus indikator pada tiap materi.</p></div><span class="cbadge" id="admQCountBadge">0 Soal</span></div>
     <div style="margin-bottom:14px"><label class="f" for="admModSel">Pilih Materi</label><select id="admModSel"></select></div>
     <div class="adm-qadd">
-     <div><label class="f" for="newQText">Tulis Soal / Indikator Baru</label><textarea id="newQText" rows="2" placeholder="Contoh: Demonstrasikan cara pengecekan suhu chiller sebelum opening"></textarea></div>
+     <div><label class="f" for="newQText">Tulis Soal / Indikator Baru</label><textarea id="newQText" rows="2" placeholder="Contoh: Demonstrasikan step pertama yang dilakukan sebelum opening"></textarea></div>
      <div class="row" style="margin-top:0"><button class="btn p" id="addQBtn" type="button">+ Tambah Soal ke Materi Ini</button></div>
     </div>
     <div class="adm-list" id="admQList" style="max-height:480px"></div>
@@ -487,7 +487,7 @@ aside>.nav{min-height:max-content}
    <div class="card">
     <div class="row" style="margin-top:0;justify-content:space-between;align-items:center">
      <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn p" id="admSave" type="button">💾 Simpan Perubahan ke Google Sheet</button>
+      <button class="btn p" id="admSave" type="button">💾 Simpan soal </button>
       <button class="btn" id="admResetDef" type="button">↺ Reset Default Bawaan</button>
      </div>
     </div>
